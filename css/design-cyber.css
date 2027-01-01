@@ -1,0 +1,146 @@
+/* ==========================================================================
+   DESIGN 03: CYBER — TACTICAL SECURITY RESEARCHER x IPPO (NIGHT & DAY)
+   Carbon Obsidian / Swiss Whitepaper · Scarlet Accent · Terminal Precision
+   ========================================================================== */
+
+[data-design="cyber"][data-theme="night"] {
+  --bg: #09090b;
+  --surface: #111114;
+  --surface-alt: #0d0d10;
+  --surface-hover: #18181d;
+  --ink: #fafafa;
+  --ink-dim: #a1a1aa;
+  --ink-faint: #71717a;
+  --accent: #dc2626;
+  --accent-2: #10b981;
+  --accent-soft: rgba(220, 38, 38, 0.12);
+  --gold: #f59e0b;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --nav-bg: rgba(9, 9, 11, 0.86);
+  --nav-border: 1px solid rgba(255, 255, 255, 0.09);
+  --section-border: 1px solid rgba(255, 255, 255, 0.08);
+  --hero-border: 1px solid rgba(255, 255, 255, 0.1);
+  --bar-bg: #050506;
+  --bar-ink: #a1a1aa;
+  --code-bg: #050507;
+
+  --card-border: 1px solid rgba(255, 255, 255, 0.09);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --card-hover-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --card-hover-transform: translateY(-2px);
+  --btn-border: 1px solid transparent;
+  --btn-shadow: none;
+  --radius: 10px;
+  --radius-sm: 7px;
+
+  --hero-bg:
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at 75% 20%, rgba(220, 38, 38, 0.12), transparent 50%),
+    #09090b;
+  --font-display: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-design="cyber"][data-theme="day"] {
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-alt: #f4f4f5;
+  --surface-hover: #f9fafb;
+  --ink: #18181b;
+  --ink-dim: #52525b;
+  --ink-faint: #71717a;
+  --accent: #b91c1c;
+  --accent-2: #059669;
+  --accent-soft: rgba(185, 28, 28, 0.08);
+  --gold: #b45309;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --nav-bg: rgba(250, 250, 249, 0.88);
+  --nav-border: 1px solid #e4e4e7;
+  --section-border: 1px solid #e4e4e7;
+  --hero-border: 1px solid #e4e4e7;
+  --bar-bg: #18181b;
+  --bar-ink: #e4e4e7;
+  --code-bg: #18181b;
+
+  --card-border: 1px solid #e4e4e7;
+  --card-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  --card-hover-shadow: 0 10px 26px rgba(0, 0, 0, 0.07);
+  --card-hover-transform: translateY(-2px);
+  --btn-border: 1px solid transparent;
+  --btn-shadow: none;
+  --radius: 10px;
+  --radius-sm: 7px;
+
+  --hero-bg:
+    radial-gradient(rgba(24, 24, 27, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, #ffffff 0%, #fafaf9 100%);
+  --font-display: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-design="cyber"] .home-hero {
+  background-size: 22px 22px, 100% 100%, 100% 100%;
+}
+
+[data-design="cyber"] .hero-title {
+  letter-spacing: -0.035em;
+}
+
+[data-design="cyber"] .section-title {
+  letter-spacing: -0.025em;
+}
+
+[data-design="cyber"] .cyber-terminal {
+  background: #0c0c0f;
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+[data-design="cyber"] .cyber-term-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #16161b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #a1a1aa;
+  font-size: 0.7rem;
+  direction: ltr;
+}
+
+[data-design="cyber"] .term-dots {
+  display: flex;
+  gap: 6px;
+}
+
+[data-design="cyber"] .term-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #3f3f46;
+}
+[data-design="cyber"] .term-dots span:first-child { background: #dc2626; }
+[data-design="cyber"] .term-dots span:nth-child(2) { background: #f59e0b; }
+[data-design="cyber"] .term-dots span:nth-child(3) { background: #10b981; }
+
+[data-design="cyber"] .cyber-term-body {
+  padding: 20px;
+  line-height: 1.85;
+  direction: ltr;
+  text-align: left;
+}
+
+[data-design="cyber"] .t-prompt { color: #dc2626; font-weight: 700; }
+[data-design="cyber"] .t-cmd { color: #fafafa; }
+[data-design="cyber"] .t-out { color: #a1a1aa; }
+[data-design="cyber"] .t-ok { color: #10b981; font-weight: 700; }
+[data-design="cyber"] .t-gold { color: #f59e0b; }
