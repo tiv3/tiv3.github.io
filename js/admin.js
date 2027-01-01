@@ -36,12 +36,12 @@ function updateStatusPill(isDraft) {
   const pill = document.getElementById('draftStatusPill');
   if (isDraft) {
     pill.textContent = 'UNPUBLISHED DRAFT';
-    pill.style.borderColor = 'var(--crimson)';
-    pill.style.color = 'var(--crimson)';
+    pill.style.borderColor = 'var(--crimson-bright)';
+    pill.style.color = '#fca5a5';
   } else {
     pill.textContent = 'SYNCED WITH LIVE';
-    pill.style.borderColor = 'var(--emerald-ok)';
-    pill.style.color = 'var(--emerald-ok)';
+    pill.style.borderColor = 'var(--emerald)';
+    pill.style.color = 'var(--emerald)';
   }
 }
 
