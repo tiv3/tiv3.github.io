@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIV3 — Corner Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@500;700;800&family=JetBrains+Mono:wght@400;700;800&family=Oswald:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/manga-theme.css" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner" style="max-width:100%;padding:0 24px;">
+      <a href="./index.html" class="brand-logo">
+        <span class="brand-stamp">TIV3</span>
+        <span class="brand-sub">
+          <span class="brand-jp">CORNER ADMIN // CMS</span>
+          <span class="brand-name-small">MUHAMED ASHRAF CONTROL ROOM</span>
+        </span>
+      </a>
+
+      <div class="nav-actions" style="flex-wrap:wrap;">
+        <span id="draftStatusPill" class="status-pill">SYNCED</span>
+        <a href="./index.html" class="btn btn-sm btn-outline">← View Site</a>
+        <button id="saveLocalBtn" class="btn btn-sm btn-cream">Save Draft</button>
+        <button id="publishGitHubBtn" class="btn btn-sm btn-primary">🚀 Publish Live to GitHub</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-title">KAMOGAWA CORNER CMS</div>
+      <button class="admin-tab-btn active" data-tab="profile">
+        <span>01. Texts &amp; Profile</span>
+      </button>
+      <button class="admin-tab-btn" data-tab="writeups">
+        <span>02. Writeups</span>
+        <span class="tab-count" id="countWriteups">0</span>
+      </button>
+      <button class="admin-tab-btn" data-tab="projects">
+        <span>03. Projects</span>
+        <span class="tab-count" id="countProjects">0</span>
+      </button>
+      <button class="admin-tab-btn" data-tab="certificates">
+        <span>04. Certificates</span>
+        <span class="tab-count" id="countCerts">0</span>
+      </button>
+      <button class="admin-tab-btn" data-tab="socials">
+        <span>05. Social Links</span>
+        <span class="tab-count" id="countSocials">0</span>
+      </button>
+      <button class="admin-tab-btn" data-tab="github">
+        <span>06. GitHub Sync</span>
+      </button>
+    </aside>
+
+    <!-- Main Panel -->
+    <main class="admin-main">
+      <!-- TAB 1: PROFILE & TEXTS -->
+      <section id="tab-profile" class="admin-section active">
+        <div class="admin-header-bar">
+          <div>
+            <span class="round-tag">SECTION 01</span>
+            <h2 class="section-title" style="font-size:2rem;">SITE TEXTS &amp; FIGHTER PROFILE</h2>
+          </div>
+          <button id="applyProfileBtn" class="btn btn-sm btn-gold">Apply Profile Changes</button>
+        </div>
+
+        <div class="admin-card">
+          <h3>Hero &amp; Identity Texts</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Brand / Site Name</label>
+              <input id="pBrandName" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Fighter Full Name</label>
+              <input id="pFighterName" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Hero Main Headline</label>
+              <input id="pHeroHeadline" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Hero Gold Sub-Headline</label>
+              <input id="pHeroSub" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Top Japanese / Gym Tag</label>
+              <input id="pJpTag" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Round Status Badge</label>
+              <input id="pRoundBadge" class="form-control" type="text" />
+            </div>
+            <div class="form-group full">
+              <label>Roles (comma-separated)</label>
+              <input id="pRoles" class="form-control" type="text" placeholder="Cybersecurity Engineer, Bug Hunter, Digital Forensics Investigator" />
+            </div>
+            <div class="form-group full">
+              <label>Bio / Intro Paragraph</label>
+              <textarea id="pBio" class="form-control"></textarea>
+            </div>
+            <div class="form-group full">
+              <label>Fighting Spirit Quote</label>
+              <input id="pQuote" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Hero Image URL or Path</label>
+              <input id="pHeroImage" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Footer Text</label>
+              <input id="pFooterText" class="form-control" type="text" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Tale of the Tape (Fighter Stats)</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Weight Class / Track</label>
+              <input id="fpWeightClass" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Boxing Stance</label>
+              <input id="fpStance" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Home Gym / Lab</label>
+              <input id="fpGym" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Signature Move</label>
+              <input id="fpMove" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Location / Base</label>
+              <input id="fpLocation" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Availability</label>
+              <input id="fpAvailability" class="form-control" type="text" />
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3 style="margin-bottom:0;">Combat Skills &amp; Power Meter</h3>
+            <button id="addSkillRowBtn" class="btn btn-sm btn-outline">+ Add Skill</button>
+          </div>
+          <div id="skillsEditorList"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: WRITEUPS -->
+      <section id="tab-writeups" class="admin-section">
+        <div class="admin-header-bar">
+          <div>
+            <span class="round-tag">SECTION 02</span>
+            <h2 class="section-title" style="font-size:2rem;">WRITEUPS &amp; CASE FILES</h2>
+          </div>
+          <button id="newWriteupBtn" class="btn btn-sm btn-primary">+ New Writeup</button>
+        </div>
+
+        <div class="admin-card">
+          <h3 id="writeupFormHeading">Add / Upload New Writeup</h3>
+
+          <div class="upload-dropzone">
+            <div>
+              <strong style="color:var(--belt-gold);font-family:var(--font-mono);">📄 UPLOAD MARKDOWN FILE (.md / .txt)</strong>
+              <p style="font-size:0.82rem;color:var(--text-dim);margin-top:2px;">Select a local Markdown writeup to auto-fill Title, Excerpt &amp; Body.</p>
+            </div>
+            <label class="btn btn-sm btn-gold" style="cursor:pointer;">
+              Choose .md File
+              <input id="mdFileUpload" type="file" accept=".md,.markdown,.txt" style="display:none;" />
+            </label>
+          </div>
+
+          <input type="hidden" id="wId" />
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Writeup Title *</label>
+              <input id="wTitle" class="form-control" type="text" placeholder="e.g. Hunting IDOR & Account Takeover in GraphQL API" />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <input id="wCategory" class="form-control" list="writeupCategoryList" placeholder="Digital Forensics / Bug Bounty / Red Team" />
+              <datalist id="writeupCategoryList">
+                <option value="Digital Forensics"></option>
+                <option value="Bug Bounty"></option>
+                <option value="Red Team"></option>
+                <option value="OSINT"></option>
+                <option value="Threat Intel"></option>
+                <option value="CTF"></option>
+              </datalist>
+            </div>
+            <div class="form-group">
+              <label>Platform / Target</label>
+              <input id="wPlatform" class="form-control" type="text" placeholder="TryHackMe / HackerOne / Lab" />
+            </div>
+            <div class="form-group">
+              <label>Difficulty / Severity</label>
+              <input id="wDifficulty" class="form-control" type="text" placeholder="Easy / Medium / Hard / Critical" />
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input id="wDate" class="form-control" type="date" />
+            </div>
+            <div class="form-group full">
+              <label>Tags (comma-separated)</label>
+              <input id="wTags" class="form-control" type="text" placeholder="DFIR, EXIF, BugBounty, XSS" />
+            </div>
+            <div class="form-group full">
+              <label>Short Excerpt / Summary</label>
+              <textarea id="wExcerpt" class="form-control" style="min-height:70px;" placeholder="1-2 sentence summary shown on the card..."></textarea>
+            </div>
+            <div class="form-group full">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <label>Full Writeup Content (Markdown Supported)</label>
+                <button type="button" id="toggleMdPreviewBtn" class="btn btn-sm btn-outline">Toggle Preview</button>
+              </div>
+              <textarea id="wContent" class="form-control md-editor" placeholder="# Title&#10;&#10;Write your technical findings, commands, code blocks..."></textarea>
+              <div id="mdPreviewBox" class="preview-box md-content" style="display:none;"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button id="saveWriteupBtn" class="btn btn-primary">Save Writeup</button>
+            <button id="cancelWriteupBtn" class="btn btn-outline">Reset Form</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Published Writeups</h3>
+          <div id="writeupsAdminList" class="item-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PROJECTS -->
+      <section id="tab-projects" class="admin-section">
+        <div class="admin-header-bar">
+          <div>
+            <span class="round-tag">SECTION 03</span>
+            <h2 class="section-title" style="font-size:2rem;">PROJECTS ARSENAL</h2>
+          </div>
+          <button id="newProjectBtn" class="btn btn-sm btn-gold">+ New Project</button>
+        </div>
+
+        <div class="admin-card">
+          <h3 id="projectFormHeading">Add / Edit Project</h3>
+          <input type="hidden" id="prId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Project Title *</label>
+              <input id="prTitle" class="form-control" type="text" placeholder="e.g. NEXTRACE" />
+            </div>
+            <div class="form-group">
+              <label>Category</label>
+              <input id="prCategory" class="form-control" type="text" placeholder="DFIR & OSINT / Offensive Tools / Web" />
+            </div>
+            <div class="form-group">
+              <label>Status</label>
+              <input id="prStatus" class="form-control" type="text" placeholder="Active / Live / Public" />
+            </div>
+            <div class="form-group">
+              <label>Tech Tags (comma-separated)</label>
+              <input id="prTags" class="form-control" type="text" placeholder="Python, Rust, OSINT, CLI" />
+            </div>
+            <div class="form-group">
+              <label>GitHub Repository URL</label>
+              <input id="prGithub" class="form-control" type="url" placeholder="https://github.com/..." />
+            </div>
+            <div class="form-group">
+              <label>Live Demo / Docs URL</label>
+              <input id="prLive" class="form-control" type="url" placeholder="https://..." />
+            </div>
+            <div class="form-group full">
+              <label>Cover Banner Image URL (optional) or Upload Image</label>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <input id="prImage" class="form-control" style="flex:1;" type="text" placeholder="./assets/project.png or https://..." />
+                <label class="btn btn-sm btn-outline" style="cursor:pointer;">
+                  Upload Image
+                  <input id="prImageUpload" type="file" accept="image/*" style="display:none;" />
+                </label>
+              </div>
+            </div>
+            <div class="form-group full">
+              <label>Project Description *</label>
+              <textarea id="prDesc" class="form-control" placeholder="What problem does this tool or project solve?"></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button id="saveProjectBtn" class="btn btn-gold">Save Project</button>
+            <button id="cancelProjectBtn" class="btn btn-outline">Reset Form</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>All Projects</h3>
+          <div id="projectsAdminList" class="item-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: CERTIFICATES -->
+      <section id="tab-certificates" class="admin-section">
+        <div class="admin-header-bar">
+          <div>
+            <span class="round-tag">SECTION 04</span>
+            <h2 class="section-title" style="font-size:2rem;">CHAMPIONSHIP BELTS &amp; CERTS</h2>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3 id="certFormHeading">Add / Edit Certificate</h3>
+          <input type="hidden" id="cId" />
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Certificate Title *</label>
+              <input id="cTitle" class="form-control" type="text" placeholder="e.g. eJPT / OSCP / BTL1 / TryHackMe DFIR" />
+            </div>
+            <div class="form-group">
+              <label>Issuer Organization</label>
+              <input id="cIssuer" class="form-control" type="text" placeholder="INE / OffSec / TryHackMe" />
+            </div>
+            <div class="form-group">
+              <label>Date / Year</label>
+              <input id="cDate" class="form-control" type="text" placeholder="2026" />
+            </div>
+            <div class="form-group">
+              <label>Belt Rank Label</label>
+              <input id="cRank" class="form-control" type="text" placeholder="CHAMPIONSHIP BELT // DFIR" />
+            </div>
+            <div class="form-group">
+              <label>Credential ID</label>
+              <input id="cCredId" class="form-control" type="text" placeholder="CERT-12345" />
+            </div>
+            <div class="form-group full">
+              <label>Verification URL</label>
+              <input id="cVerifyUrl" class="form-control" type="url" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button id="saveCertBtn" class="btn btn-gold">Save Certificate</button>
+            <button id="cancelCertBtn" class="btn btn-outline">Reset Form</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>All Certificates</h3>
+          <div id="certsAdminList" class="item-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SOCIAL LINKS -->
+      <section id="tab-socials" class="admin-section">
+        <div class="admin-header-bar">
+          <div>
+            <span class="round-tag">SECTION 05</span>
+            <h2 class="section-title" style="font-size:2rem;">SOCIAL LINKS &amp; CONTACT</h2>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3 id="socialFormHeading">Add / Edit Social Link</h3>
+          <input type="hidden" id="sId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Platform</label>
+              <select id="sPlatform" class="form-control">
+                <option value="GitHub">GitHub</option>
+                <option value="LinkedIn">LinkedIn</option>
+                <option value="X">X / Twitter</option>
+                <option value="TryHackMe">TryHackMe</option>
+                <option value="Hack The Box">Hack The Box</option>
+                <option value="HackerOne">HackerOne</option>
+                <option value="Bugcrowd">Bugcrowd</option>
+                <option value="Medium">Medium</option>
+                <option value="Telegram">Telegram</option>
+                <option value="Discord">Discord</option>
+                <option value="Email">Email</option>
+                <option value="Website">Website</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Display Label *</label>
+              <input id="sLabel" class="form-control" type="text" placeholder="e.g. GitHub" />
+            </div>
+            <div class="form-group">
+              <label>Handle / Username</label>
+              <input id="sHandle" class="form-control" type="text" placeholder="@yut3ev" />
+            </div>
+            <div class="form-group">
+              <label>Badge Icon Text (1-3 chars)</label>
+              <input id="sIcon" class="form-control" type="text" maxlength="4" placeholder="GH / IN / H1 / @" />
+            </div>
+            <div class="form-group full">
+              <label>Profile URL (or mailto:you@email.com) *</label>
+              <input id="sUrl" class="form-control" type="text" placeholder="https://github.com/..." />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button id="saveSocialBtn" class="btn btn-primary">Save Social Link</button>
+            <button id="cancelSocialBtn" class="btn btn-outline">Reset Form</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Connected Social Links</h3>
+          <div id="socialsAdminList" class="item-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: GITHUB SYNC & BACKUP -->
+      <section id="tab-github" class="admin-section">
+        <div class="admin-header-bar">
+          <div>
+            <span class="round-tag">SECTION 06</span>
+            <h2 class="section-title" style="font-size:2rem;">GITHUB LIVE SYNC &amp; BACKUP</h2>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Direct GitHub Pages Publishing (No Backend Required)</h3>
+          <p style="color:var(--paper-muted);font-size:0.9rem;margin-bottom:16px;">
+            Connect a GitHub Fine-Grained Personal Access Token (with <code>Contents: Read and Write</code> on your TIV3 repo) to commit your edits directly to <code>data/site-data.json</code>. Your token is kept only in your browser's temporary session and is never saved into the repository.
+          </p>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>GitHub Owner / Username</label>
+              <input id="ghOwner" class="form-control" type="text" placeholder="tiv3" />
+            </div>
+            <div class="form-group">
+              <label>Repository Name</label>
+              <input id="ghRepo" class="form-control" type="text" placeholder="tiv3.github.io" />
+            </div>
+            <div class="form-group">
+              <label>Branch</label>
+              <input id="ghBranch" class="form-control" type="text" value="main" />
+            </div>
+            <div class="form-group">
+              <label>GitHub Personal Access Token (PAT)</label>
+              <input id="ghToken" class="form-control" type="password" placeholder="github_pat_..." />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+            <button id="saveGhCfgBtn" class="btn btn-cream">Save Settings</button>
+            <button id="testGhBtn" class="btn btn-outline">Test Connection</button>
+            <button id="publishGhTabBtn" class="btn btn-primary">🚀 Publish Live Now</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Manual JSON Export / Import Backup</h3>
+          <p style="color:var(--paper-muted);font-size:0.88rem;margin-bottom:14px;">
+            Prefer manual commits? Download your updated <code>site-data.json</code> and replace <code>data/site-data.json</code> in your repo.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button id="exportJsonBtn" class="btn btn-gold">⬇ Download site-data.json</button>
+            <label class="btn btn-outline" style="cursor:pointer;">
+              ⬆ Import site-data.json
+              <input id="importJsonInput" type="file" accept=".json" style="display:none;" />
+            </label>
+            <button id="resetLiveBtn" class="btn btn-danger">Reset Draft to Live Site Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>
