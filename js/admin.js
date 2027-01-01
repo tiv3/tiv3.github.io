@@ -86,6 +86,11 @@ function populateProfileForm() {
   setVal('pRoles', (s.roles || []).join(', '));
   setVal('pBio', s.bio);
   setVal('pQuote', s.quote);
+  setVal('pDefaultDesign', s.defaultDesign || 'arena');
+  setVal('pCvUrl', s.cvUrl || './cv.html');
+  setVal('pBioAr', s.bioAr || '');
+  setVal('pThmUserId', data.platformStats?.tryhackme?.userId || '');
+  setVal('pThmRank', data.platformStats?.tryhackme?.rank || 'Top 5%');
   setVal('pContactEmail', s.contactEmail || 'contact@tiv3.sec');
   setVal('pFooterText', s.footerText);
 
@@ -136,6 +141,13 @@ function saveProfileFromForm() {
     .filter(Boolean);
   data.site.bio = getVal('pBio');
   data.site.quote = getVal('pQuote');
+  data.site.defaultDesign = getVal('pDefaultDesign') || 'arena';
+  data.site.cvUrl = getVal('pCvUrl') || './cv.html';
+  data.site.bioAr = getVal('pBioAr');
+  if (!data.platformStats) data.platformStats = {};
+  if (!data.platformStats.tryhackme) data.platformStats.tryhackme = {};
+  data.platformStats.tryhackme.userId = getVal('pThmUserId');
+  data.platformStats.tryhackme.rank = getVal('pThmRank') || 'Top 5%';
   data.site.contactEmail = getVal('pContactEmail') || 'contact@tiv3.sec';
   data.site.footerText = getVal('pFooterText');
 
