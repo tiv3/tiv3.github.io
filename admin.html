@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="night">
+<html lang="en" data-design="arena" data-theme="night">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,21 +8,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cairo:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/manga-theme.css" />
+  <link rel="stylesheet" href="./css/core.css" />
+  <link rel="stylesheet" href="./css/design-arena.css" />
   <link rel="stylesheet" href="./css/admin.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner" style="max-width:100%;padding:0 24px;">
-      <a href="./index.html" class="brand-link">
-        <img src="./assets/tiv3-logo.svg" alt="TIV3 Logo" class="brand-logo-svg" />
+  <header class="site-header">
+    <div class="wrap header-inner" style="max-width:100%;padding:0 24px;">
+      <a href="./index.html" class="brand-slot">
+        <img src="./assets/tiv3-logo.svg" alt="TIV3 Logo" style="height:40px;" />
       </a>
 
-      <div class="topbar-actions" style="flex-wrap:wrap;">
+      <div class="header-controls" style="flex-wrap:wrap;">
         <span id="draftStatusPill" class="status-pill">SYNCED</span>
         <a href="./index.html" class="btn btn-sm btn-outline">← View Site</a>
         <button id="saveLocalBtn" class="btn btn-sm btn-outline">Save Draft</button>
-        <button id="publishGitHubBtn" class="btn btn-sm btn-crimson">Publish Live</button>
+        <button id="publishGitHubBtn" class="btn btn-sm btn-primary">Publish Live</button>
       </div>
     </div>
   </header>
@@ -109,6 +110,30 @@
             <div class="form-group full">
               <label>Fighting Spirit Quote</label>
               <input id="pQuote" class="form-control" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Default Website Design (1, 2, or 3)</label>
+              <select id="pDefaultDesign" class="form-control">
+                <option value="manga">01. Manga (Hajime no Ippo Tankōbon)</option>
+                <option value="arena">02. Anime Arena (Korakuen Hall / Wind God)</option>
+                <option value="cyber">03. Cyber Ops (Tactical Researcher)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>CV / Resume Link (default ./cv.html)</label>
+              <input id="pCvUrl" class="form-control" type="text" placeholder="./cv.html or Google Drive PDF link" />
+            </div>
+            <div class="form-group full">
+              <label>Arabic Bio / نبذة بالعربية</label>
+              <textarea id="pBioAr" class="form-control" dir="rtl"></textarea>
+            </div>
+            <div class="form-group">
+              <label>TryHackMe Public User ID (for live badge)</label>
+              <input id="pThmUserId" class="form-control" type="text" placeholder="e.g. 123456 (optional)" />
+            </div>
+            <div class="form-group">
+              <label>TryHackMe Rank &amp; Rooms</label>
+              <input id="pThmRank" class="form-control" type="text" placeholder="Top 5%" />
             </div>
             <div class="form-group">
               <label>Direct Contact Email</label>
