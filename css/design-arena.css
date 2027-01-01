@@ -1,0 +1,128 @@
+/* ==========================================================================
+   DESIGN 02: ARENA — KORAKUEN HALL / WIND GOD ANIME BROADCAST (NIGHT & DAY)
+   Ippo Makunouchi Cobalt Blue Trunks · Winning Red Gloves · Belt Gold
+   ========================================================================== */
+
+[data-design="arena"][data-theme="night"] {
+  --bg: #080d1a;
+  --surface: #0f172a;
+  --surface-alt: #0b1222;
+  --surface-hover: #16223d;
+  --ink: #f8fafc;
+  --ink-dim: #94a3b8;
+  --ink-faint: #64748b;
+  --accent: #e11d2e;
+  --accent-2: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.16);
+  --gold: #f5b700;
+  --border: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(59, 130, 246, 0.5);
+  --nav-bg: rgba(8, 13, 26, 0.9);
+  --nav-border: 2px solid #2563eb;
+  --section-border: 1px solid rgba(148, 163, 184, 0.16);
+  --hero-border: 3px solid #e11d2e;
+  --bar-bg: #050812;
+  --bar-ink: #94a3b8;
+  --code-bg: #050811;
+
+  --card-border: 1px solid rgba(148, 163, 184, 0.22);
+  --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+  --card-hover-shadow: 0 16px 38px rgba(37, 99, 235, 0.22);
+  --card-hover-transform: translateY(-3px);
+  --btn-border: 1.5px solid transparent;
+  --btn-shadow: 0 6px 18px rgba(225, 29, 46, 0.28);
+  --radius: 4px;
+  --radius-sm: 3px;
+
+  --hero-bg:
+    radial-gradient(circle at 78% 28%, rgba(37, 99, 235, 0.26), transparent 52%),
+    radial-gradient(circle at 18% 82%, rgba(225, 29, 46, 0.15), transparent 44%),
+    #080d1a;
+  --font-display: 'Barlow Condensed', 'Cairo', sans-serif;
+  --font-body: 'Inter', 'Cairo', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+[data-design="arena"][data-theme="day"] {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-alt: #e8eef7;
+  --surface-hover: #f8fafd;
+  --ink: #0a1124;
+  --ink-dim: #475569;
+  --ink-faint: #64748b;
+  --accent: #dc2626;
+  --accent-2: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.1);
+  --gold: #ca8a04;
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(29, 78, 216, 0.4);
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --nav-border: 2px solid #1d4ed8;
+  --section-border: 1px solid rgba(15, 23, 42, 0.1);
+  --hero-border: 3px solid #1d4ed8;
+  --bar-bg: #0a1124;
+  --bar-ink: #e2e8f0;
+  --code-bg: #0f172a;
+
+  --card-border: 1px solid rgba(15, 23, 42, 0.12);
+  --card-shadow: 0 6px 22px rgba(10, 17, 36, 0.06);
+  --card-hover-shadow: 0 12px 28px rgba(29, 78, 216, 0.14);
+  --card-hover-transform: translateY(-3px);
+  --btn-border: 1.5px solid transparent;
+  --btn-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
+  --radius: 4px;
+  --radius-sm: 3px;
+
+  --hero-bg:
+    radial-gradient(circle at 80% 30%, rgba(29, 78, 216, 0.12), transparent 55%),
+    linear-gradient(180deg, #ffffff 0%, #eef3fa 100%);
+  --font-display: 'Barlow Condensed', 'Cairo', sans-serif;
+  --font-body: 'Inter', 'Cairo', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Korakuen Hall 3-Rope Arena Lines */
+[data-design="arena"] .home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 22%, rgba(225, 29, 46, 0.16) 22%, rgba(225, 29, 46, 0.16) calc(22% + 2px), transparent calc(22% + 2px)),
+    linear-gradient(180deg, transparent 50%, rgba(148, 163, 184, 0.14) 50%, rgba(148, 163, 184, 0.14) calc(50% + 2px), transparent calc(50% + 2px)),
+    linear-gradient(180deg, transparent 78%, rgba(37, 99, 235, 0.2) 78%, rgba(37, 99, 235, 0.2) calc(78% + 2px), transparent calc(78% + 2px));
+}
+
+[data-design="arena"] .card {
+  border-top: 3px solid var(--accent-2);
+}
+
+[data-design="arena"] .arena-ring-card {
+  background: var(--surface);
+  border: 2px solid var(--accent-2);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+[data-design="arena"] .arena-ring-top {
+  background: var(--accent-2);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dempsey-flow-path {
+  stroke-dasharray: 420;
+  animation: dempsey-run 4.2s linear infinite;
+}
+
+@keyframes dempsey-run {
+  from { stroke-dashoffset: 420; }
+  to { stroke-dashoffset: 0; }
+}
