@@ -1,42 +1,38 @@
 /* ==========================================================================
-   DESIGN 01: MANGA — HAJIME NO IPPO TANKŌBON (NIGHT & DAY)
-   Authentic Japanese Shōnen Manga Paper, Sumi Ink Panels, Halftone & Speedlines
+   DESIGN 01: MANGA — TRUE HAJIME NO IPPO TANKŌBON COMIC BOOK ARCHITECTURE
+   Distinct Layout:
+     - Full-width Shōnen Magazine Masthead + Chapter Strip Navigation
+     - Asymmetric 12-Column Manga Comic Panel Grid (Diagonal Cuts, Speech Bubble,
+       Japanese Vertical Spine, Halftone Paper, Move-List Services)
    ========================================================================== */
 
 [data-design="manga"][data-theme="night"] {
   --bg: #0c0c0f;
-  --surface: #15151a;
-  --surface-alt: #111116;
+  --surface: #15151b;
+  --surface-alt: #101015;
   --surface-hover: #1e1e26;
   --ink: #f5f0e4;
-  --ink-dim: #bab3a4;
-  --ink-faint: #7c776c;
+  --ink-dim: #bdb6a6;
+  --ink-faint: #847e72;
   --accent: #d61c22;
   --accent-2: #eab308;
+  --btn2-ink: #0c0c0f;
   --accent-soft: rgba(214, 28, 34, 0.16);
   --gold: #eab308;
-  --border: rgba(245, 240, 228, 0.22);
+  --border: rgba(245, 240, 228, 0.24);
   --border-strong: #f5f0e4;
-  --nav-bg: rgba(12, 12, 15, 0.94);
-  --nav-border: 3px solid #d61c22;
-  --section-border: 2px solid rgba(245, 240, 228, 0.18);
-  --hero-border: 3px solid #f5f0e4;
-  --bar-bg: #070709;
+  --section-border: 3px solid #f5f0e4;
+  --bar-bg: #060608;
   --bar-ink: #f5f0e4;
-  --code-bg: #08080b;
-
+  --code-bg: #070709;
   --card-border: 2.5px solid #f5f0e4;
-  --card-shadow: 5px 5px 0px #d61c22;
-  --card-hover-shadow: 8px 8px 0px #eab308;
+  --card-shadow: 6px 6px 0px #d61c22;
+  --card-hover-shadow: 9px 9px 0px #eab308;
   --card-hover-transform: translate(-3px, -3px);
   --btn-border: 2px solid #f5f0e4;
   --btn-shadow: 4px 4px 0px #f5f0e4;
   --radius: 0px;
   --radius-sm: 0px;
-
-  --hero-bg:
-    radial-gradient(rgba(245, 240, 228, 0.06) 1.2px, transparent 1.2px),
-    linear-gradient(125deg, rgba(214, 28, 34, 0.16) 0%, #0c0c0f 55%);
   --font-display: 'Oswald', 'Cairo', sans-serif;
   --font-body: 'Space Grotesk', 'Cairo', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -45,79 +41,211 @@
 [data-design="manga"][data-theme="day"] {
   --bg: #f5f0e4;
   --surface: #fffdf8;
-  --surface-alt: #ece5d5;
-  --surface-hover: #efe8d8;
+  --surface-alt: #eae2d0;
+  --surface-hover: #f2ead8;
   --ink: #0f0f12;
-  --ink-dim: #3d3a35;
-  --ink-faint: #6c665c;
+  --ink-dim: #3d3933;
+  --ink-faint: #6b6459;
   --accent: #d61c22;
   --accent-2: #0f0f12;
+  --btn2-ink: #fffdf8;
   --accent-soft: rgba(214, 28, 34, 0.1);
-  --gold: #c27803;
-  --border: rgba(15, 15, 18, 0.22);
+  --gold: #b45309;
+  --border: rgba(15, 15, 18, 0.24);
   --border-strong: #0f0f12;
-  --nav-bg: rgba(245, 240, 228, 0.94);
-  --nav-border: 3px solid #0f0f12;
-  --section-border: 2px solid #0f0f12;
-  --hero-border: 3px solid #0f0f12;
+  --section-border: 3px solid #0f0f12;
   --bar-bg: #0f0f12;
   --bar-ink: #f5f0e4;
   --code-bg: #141418;
-
   --card-border: 2.5px solid #0f0f12;
-  --card-shadow: 5px 5px 0px #0f0f12;
-  --card-hover-shadow: 8px 8px 0px #d61c22;
+  --card-shadow: 6px 6px 0px #0f0f12;
+  --card-hover-shadow: 9px 9px 0px #d61c22;
   --card-hover-transform: translate(-3px, -3px);
   --btn-border: 2px solid #0f0f12;
   --btn-shadow: 4px 4px 0px #0f0f12;
   --radius: 0px;
   --radius-sm: 0px;
-
-  --hero-bg:
-    radial-gradient(rgba(15, 15, 18, 0.08) 1.2px, transparent 1.2px),
-    linear-gradient(125deg, rgba(214, 28, 34, 0.08) 0%, #f5f0e4 55%);
   --font-display: 'Oswald', 'Cairo', sans-serif;
   --font-body: 'Space Grotesk', 'Cairo', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
-[data-design="manga"][data-theme="night"] .btn-secondary {
-  color: #0c0c0f;
+/* Manga Halftone Page Paper */
+[data-design="manga"] body {
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1.2px, transparent 1.2px);
+  background-size: 16px 16px;
 }
 
-/* Manga-exclusive halftone texture & diagonal comic panel accents */
-[data-design="manga"] .home-hero {
-  background-size: 16px 16px, 100% 100%;
+/* DESIGN 1 UNIQUE HEADER: Shōnen Magazine Masthead + Bottom Chapter Ribbon */
+.manga-masthead {
+  background: var(--surface);
+  border-bottom: 3px solid var(--border-strong);
+  position: sticky;
+  top: 0;
+  z-index: 120;
 }
 
-[data-design="manga"] .hero-title {
+.manga-masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  max-width: 1220px;
+  margin: 0 auto;
+  gap: 14px;
+}
+
+.manga-issue-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  background: var(--accent);
+  color: #fffdf8;
+  padding: 4px 10px;
+  transform: skewX(-8deg);
+}
+
+.manga-chapter-bar {
+  border-top: 2px solid var(--border-strong);
+  background: var(--bg);
+}
+
+.manga-chapter-nav {
+  display: flex;
+  max-width: 1220px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.manga-ch-link {
+  flex: 1;
+  text-align: center;
+  padding: 10px 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-style: italic;
+  border-inline-end: 2px solid var(--border-strong);
+  color: var(--ink-dim);
+  white-space: nowrap;
+  transition: all 0.15s ease;
 }
 
-[data-design="manga"] .section-title {
-  text-transform: uppercase;
-  font-style: italic;
+.manga-ch-link:last-child { border-inline-end: none; }
+.manga-ch-link:hover { background: var(--surface-hover); color: var(--ink); }
+.manga-ch-link.active { background: var(--accent); color: #fffdf8; }
+
+/* DESIGN 1 UNIQUE HOME: 12-COL ASYMMETRIC MANGA COMIC PAGE SPREAD */
+.manga-page-spread {
+  padding: 36px 0 64px;
 }
 
-[data-design="manga"] .manga-panel-box {
+.manga-comic-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 18px;
+}
+
+.m-panel {
   background: var(--surface);
   border: 3px solid var(--border-strong);
-  box-shadow: 8px 8px 0 var(--accent);
-  padding: 22px;
+  box-shadow: 7px 7px 0 var(--border-strong);
+  padding: 26px;
   position: relative;
   overflow: hidden;
 }
 
-[data-design="manga"] .manga-stamp {
-  display: inline-block;
+.m-panel-hero {
+  grid-column: span 8;
+  box-shadow: 8px 8px 0 var(--accent);
+}
+
+.m-panel-sfx {
+  grid-column: span 4;
   background: var(--accent);
   color: #fffdf8;
+  border-color: var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.m-panel-moves {
+  grid-column: span 5;
+}
+
+.m-panel-logs {
+  grid-column: span 7;
+}
+
+.m-panel-projects {
+  grid-column: span 12;
+}
+
+.manga-big-title {
   font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5.2rem);
   font-weight: 800;
-  font-size: 0.9rem;
-  letter-spacing: 0.14em;
-  padding: 4px 12px;
-  transform: skewX(-8deg);
+  font-style: italic;
+  line-height: 0.94;
+  text-transform: uppercase;
+  margin: 12px 0 14px;
+}
+
+.manga-speech-bubble {
+  position: relative;
+  background: var(--bg);
+  border: 2.5px solid var(--border-strong);
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 18px 0 24px;
+}
+
+.manga-speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  inset-inline-start: 28px;
+  width: 18px;
+  height: 18px;
+  background: var(--bg);
+  border-inline-end: 2.5px solid var(--border-strong);
+  border-bottom: 2.5px solid var(--border-strong);
+  transform: rotate(45deg);
+}
+
+.manga-move-row {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 2px dashed var(--border);
+  align-items: flex-start;
+}
+.manga-move-row:last-child { border-bottom: none; }
+.manga-move-num {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.manga-story-card {
   border: 2px solid var(--border-strong);
+  padding: 16px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.manga-story-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 5px 5px 0 var(--accent);
+}
+
+@media (max-width: 960px) {
+  .m-panel-hero, .m-panel-sfx, .m-panel-moves, .m-panel-logs { grid-column: span 12; }
+  .manga-issue-tag { display: none; }
 }

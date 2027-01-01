@@ -1,128 +1,232 @@
 /* ==========================================================================
-   DESIGN 02: ARENA — KORAKUEN HALL / WIND GOD ANIME BROADCAST (NIGHT & DAY)
-   Ippo Makunouchi Cobalt Blue Trunks · Winning Red Gloves · Belt Gold
+   DESIGN 02: ARENA — KORAKUEN HALL BOXING BROADCAST / ANIME FIGHT NIGHT
+   Distinct Layout:
+     - Floating Centered Sports Broadcast Pill Header
+     - Full-Width Centered Monumental Korakuen Ring Hero (3-Rope Arena +
+       Horizontal Dempsey Roll Wave + 4-Column Stadium Scoreboard)
+     - 60/40 Broadcast Feed + Live Platform Telemetry Sidebar on Home
    ========================================================================== */
 
 [data-design="arena"][data-theme="night"] {
-  --bg: #080d1a;
-  --surface: #0f172a;
-  --surface-alt: #0b1222;
-  --surface-hover: #16223d;
+  --bg: #070c18;
+  --surface: #0e1629;
+  --surface-alt: #0a1020;
+  --surface-hover: #15213d;
   --ink: #f8fafc;
   --ink-dim: #94a3b8;
   --ink-faint: #64748b;
   --accent: #e11d2e;
   --accent-2: #2563eb;
+  --btn2-ink: #ffffff;
   --accent-soft: rgba(37, 99, 235, 0.16);
   --gold: #f5b700;
   --border: rgba(148, 163, 184, 0.18);
-  --border-strong: rgba(59, 130, 246, 0.5);
-  --nav-bg: rgba(8, 13, 26, 0.9);
-  --nav-border: 2px solid #2563eb;
+  --border-strong: rgba(59, 130, 246, 0.45);
   --section-border: 1px solid rgba(148, 163, 184, 0.16);
-  --hero-border: 3px solid #e11d2e;
-  --bar-bg: #050812;
+  --bar-bg: #040710;
   --bar-ink: #94a3b8;
-  --code-bg: #050811;
-
-  --card-border: 1px solid rgba(148, 163, 184, 0.22);
-  --card-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
-  --card-hover-shadow: 0 16px 38px rgba(37, 99, 235, 0.22);
+  --code-bg: #040710;
+  --card-border: 1px solid rgba(148, 163, 184, 0.2);
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+  --card-hover-shadow: 0 18px 40px rgba(37, 99, 235, 0.24);
   --card-hover-transform: translateY(-3px);
   --btn-border: 1.5px solid transparent;
-  --btn-shadow: 0 6px 18px rgba(225, 29, 46, 0.28);
-  --radius: 4px;
-  --radius-sm: 3px;
-
-  --hero-bg:
-    radial-gradient(circle at 78% 28%, rgba(37, 99, 235, 0.26), transparent 52%),
-    radial-gradient(circle at 18% 82%, rgba(225, 29, 46, 0.15), transparent 44%),
-    #080d1a;
+  --btn-shadow: 0 8px 20px rgba(225, 29, 46, 0.3);
+  --radius: 6px;
+  --radius-sm: 4px;
   --font-display: 'Barlow Condensed', 'Cairo', sans-serif;
   --font-body: 'Inter', 'Cairo', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
 [data-design="arena"][data-theme="day"] {
-  --bg: #f3f6fb;
+  --bg: #f1f5fb;
   --surface: #ffffff;
-  --surface-alt: #e8eef7;
+  --surface-alt: #e6eef8;
   --surface-hover: #f8fafd;
-  --ink: #0a1124;
+  --ink: #0a1226;
   --ink-dim: #475569;
   --ink-faint: #64748b;
   --accent: #dc2626;
   --accent-2: #1d4ed8;
+  --btn2-ink: #ffffff;
   --accent-soft: rgba(29, 78, 216, 0.1);
   --gold: #ca8a04;
   --border: rgba(15, 23, 42, 0.12);
-  --border-strong: rgba(29, 78, 216, 0.4);
-  --nav-bg: rgba(255, 255, 255, 0.92);
-  --nav-border: 2px solid #1d4ed8;
+  --border-strong: rgba(29, 78, 216, 0.38);
   --section-border: 1px solid rgba(15, 23, 42, 0.1);
-  --hero-border: 3px solid #1d4ed8;
-  --bar-bg: #0a1124;
+  --bar-bg: #0a1226;
   --bar-ink: #e2e8f0;
   --code-bg: #0f172a;
-
   --card-border: 1px solid rgba(15, 23, 42, 0.12);
-  --card-shadow: 0 6px 22px rgba(10, 17, 36, 0.06);
-  --card-hover-shadow: 0 12px 28px rgba(29, 78, 216, 0.14);
+  --card-shadow: 0 6px 20px rgba(10, 18, 38, 0.06);
+  --card-hover-shadow: 0 12px 30px rgba(29, 78, 216, 0.14);
   --card-hover-transform: translateY(-3px);
   --btn-border: 1.5px solid transparent;
   --btn-shadow: 0 6px 16px rgba(220, 38, 38, 0.22);
-  --radius: 4px;
-  --radius-sm: 3px;
-
-  --hero-bg:
-    radial-gradient(circle at 80% 30%, rgba(29, 78, 216, 0.12), transparent 55%),
-    linear-gradient(180deg, #ffffff 0%, #eef3fa 100%);
+  --radius: 6px;
+  --radius-sm: 4px;
   --font-display: 'Barlow Condensed', 'Cairo', sans-serif;
   --font-body: 'Inter', 'Cairo', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
-/* Korakuen Hall 3-Rope Arena Lines */
-[data-design="arena"] .home-hero::before {
+/* DESIGN 2 UNIQUE HEADER: Floating Centered Broadcast Pill Bar */
+.arena-header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  padding: 12px 24px;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 2px solid var(--accent-2);
+}
+
+.arena-header-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.arena-pill-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 4px 6px;
+}
+
+.arena-pill-link {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.94rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--ink-dim);
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.arena-pill-link:hover { color: var(--ink); }
+.arena-pill-link.active { background: var(--accent-2); color: #ffffff; }
+
+/* DESIGN 2 UNIQUE HOME: CENTERED MONUMENTAL KORAKUEN RING BROADCAST */
+.arena-hero {
+  position: relative;
+  text-align: center;
+  padding: 64px 0 44px;
+  overflow: hidden;
+  border-bottom: 3px solid var(--accent);
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 0%, color-mix(in srgb, var(--accent-2) 26%, transparent), transparent 70%),
+    var(--bg);
+}
+
+/* Edge-to-edge Korakuen Hall Ring Ropes */
+.arena-hero::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(180deg, transparent 22%, rgba(225, 29, 46, 0.16) 22%, rgba(225, 29, 46, 0.16) calc(22% + 2px), transparent calc(22% + 2px)),
-    linear-gradient(180deg, transparent 50%, rgba(148, 163, 184, 0.14) 50%, rgba(148, 163, 184, 0.14) calc(50% + 2px), transparent calc(50% + 2px)),
-    linear-gradient(180deg, transparent 78%, rgba(37, 99, 235, 0.2) 78%, rgba(37, 99, 235, 0.2) calc(78% + 2px), transparent calc(78% + 2px));
+    linear-gradient(180deg, transparent 26%, rgba(225, 29, 46, 0.2) 26%, rgba(225, 29, 46, 0.2) calc(26% + 2px), transparent calc(26% + 2px)),
+    linear-gradient(180deg, transparent 52%, color-mix(in srgb, var(--ink) 12%, transparent) 52%, color-mix(in srgb, var(--ink) 12%, transparent) calc(52% + 2px), transparent calc(52% + 2px)),
+    linear-gradient(180deg, transparent 78%, rgba(37, 99, 235, 0.24) 78%, rgba(37, 99, 235, 0.24) calc(78% + 2px), transparent calc(78% + 2px));
 }
 
-[data-design="arena"] .card {
-  border-top: 3px solid var(--accent-2);
-}
-
-[data-design="arena"] .arena-ring-card {
+.arena-broadcast-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px;
+  border-radius: 999px;
   background: var(--surface);
-  border: 2px solid var(--accent-2);
-  box-shadow: var(--card-shadow);
-  overflow: hidden;
-}
-
-[data-design="arena"] .arena-ring-top {
-  background: var(--accent-2);
-  color: #ffffff;
-  padding: 10px 16px;
+  border: 1.5px solid var(--accent-2);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  display: flex;
-  justify-content: space-between;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
 }
 
-.dempsey-flow-path {
-  stroke-dasharray: 420;
-  animation: dempsey-run 4.2s linear infinite;
+.arena-mega-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 7.6vw, 6.4rem);
+  font-weight: 800;
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 14px;
 }
 
-@keyframes dempsey-run {
-  from { stroke-dashoffset: 420; }
+.arena-mega-sub {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.arena-scoreboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 920px;
+  margin: 36px auto 0;
+  background: var(--surface);
+  border: 2px solid var(--accent-2);
+  box-shadow: var(--card-shadow);
+}
+
+.arena-score-cell {
+  padding: 18px 12px;
+  border-inline-end: 1px solid var(--border);
+  text-align: center;
+}
+.arena-score-cell:last-child { border-inline-end: none; }
+.arena-score-num { font-family: var(--font-display); font-size: 2.3rem; font-weight: 800; line-height: 1; }
+.arena-score-lbl { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); margin-top: 5px; }
+
+/* 60/40 Broadcast Split Section on Arena Home */
+.arena-split-feed {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.dempsey-ribbon-path {
+  stroke-dasharray: 520;
+  animation: dempsey-wave 5s linear infinite;
+}
+
+@keyframes dempsey-wave {
+  from { stroke-dashoffset: 520; }
   to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 960px) {
+  .arena-pill-nav { display: none; }
+  .arena-pill-nav.open {
+    display: flex;
+    position: absolute;
+    top: 66px;
+    left: 16px;
+    right: 16px;
+    border-radius: 10px;
+    flex-direction: column;
+    padding: 12px;
+  }
+  .arena-scoreboard { grid-template-columns: repeat(2, 1fr); }
+  .arena-split-feed { grid-template-columns: 1fr; }
 }
