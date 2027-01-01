@@ -7,16 +7,37 @@ let searchQuery = '';
 function initTheme() {
   const saved = localStorage.getItem('tiv3_theme') || 'night';
   document.documentElement.setAttribute('data-theme', saved);
-  updateThemeIcon(saved);
+  updateThemeLabel(saved);
 }
 
-function updateThemeIcon(theme) {
+function updateThemeLabel(theme) {
   const btn = document.getElementById('themeToggleBtn');
-  if (btn) btn.textContent = theme === 'night' ? '☀' : '☾';
+  if (btn) btn.textContent = theme === 'night' ? 'PAPER' : 'INK';
+}
+
+function startRingClock() {
+  const el = document.getElementById('ringClock');
+  if (!el) return;
+  const tick = () => {
+    try {
+      const t = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Cairo',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(new Date());
+      el.textContent = `CAIRO · ${t} EET`;
+    } catch {
+      el.textContent = 'CAIRO · EET';
+    }
+  };
+  tick();
+  setInterval(tick, 30000);
 }
 
 async function init() {
   initTheme();
+  startRingClock();
   try {
     const loaded = await TIV3Store.loadSiteData();
     siteData = loaded.data;
@@ -30,8 +51,8 @@ async function init() {
     checkDeepLinkWriteup();
   } catch (err) {
     console.error(err);
-    document.getElementById('writeupsGrid').innerHTML =
-      `<div class="empty-state">Failed to load TIV3 data: ${escapeHtml(err.message)}</div>`;
+    document.getElementById('writeupsLedger').innerHTML =
+      `<div class="empty-state">Failed to load TIV3 archive: ${escapeHtml(err.message)}</div>`;
   }
 }
 
@@ -46,71 +67,52 @@ function renderAll() {
   setText('navBrand', s.brandName || 'TIV3');
   setText('navFighterName', (s.fighterName || 'Muhamed Ashraf').toUpperCase());
 
-  setText('heroRoundBadge', s.roundBadge || 'KAMOGAWA CYBER GYM // FEATHERWEIGHT');
-  setText('heroHeadline', s.fighterName || s.heroHeadline || 'Muhamed Ashraf');
-  setText('heroSubHighlight', s.jpTag || 'はじめの一歩 · TIV3 SECURITY ARCHIVE');
+  setText('heroRoundBadge', s.roundBadge || 'KAMOGAWA GYM // ACTIVE IN THE RING');
+  setText('heroHeadline', s.fighterName || 'Muhamed Ashraf');
+  setText('heroSubHighlight', s.jpTag || 'TIV3 · FIELD ARCHIVE & SECURITY DOSSIER');
   setText('heroBio', s.bio || '');
   setText('heroQuote', s.quote || '');
   setText('footerText', s.footerText || 'TIV3 // MUHAMED ASHRAF');
 
-  setText(
-    'heroMetaCounts',
-    `${writeups.length} Writeups · ${projects.length} Projects · ${certs.length} Belts`
-  );
-  setText('tileWriteupsDesc', `${writeups.length} technical walkthroughs`);
-  setText('tileProjectsDesc', `${projects.length} security tools & repos`);
-  setText('tileCertsDesc', `${certs.length} verified tracks & certs`);
+  setText('heroRoles', (s.roles || []).join('  /  '));
+
+  setText('statWriteups', String(writeups.length).padStart(2, '0'));
+  setText('statProjects', String(projects.length).padStart(2, '0'));
+  setText('statCerts', String(certs.length).padStart(2, '0'));
 
   if (s.heroImage) {
     const heroImg = document.getElementById('heroImage');
     if (heroImg) heroImg.src = s.heroImage;
   }
   if (s.avatarImage) {
-    const av1 = document.getElementById('fighterAvatar');
-    const av2 = document.getElementById('navAvatar');
-    if (av1) av1.src = s.avatarImage;
-    if (av2) av2.src = s.avatarImage;
+    const av = document.getElementById('fighterAvatar');
+    if (av) av.src = s.avatarImage;
   }
 
-  document.getElementById('heroRoles').innerHTML = (s.roles || [])
-    .map((r) => `<span class="role-pill">${escapeHtml(r)}</span>`)
-    .join('');
-
-  // Tale of the Tape Grid
-  const tapeRows = [
+  // Tale of the Tape Specs
+  const specs = [
     ['Fighter', s.fighterName || 'Muhamed Ashraf'],
-    ['Alias / Brand', s.brandName || 'TIV3'],
+    ['Handle / Brand', s.brandName || 'TIV3'],
     ['Division', fp.weightClass || 'Featherweight // Offensive & DFIR'],
-    ['Stance', fp.stance || 'Peek-a-Boo'],
+    ['Boxing Stance', fp.stance || 'Peek-a-Boo'],
     ['Home Gym', fp.gym || 'TIV3 Security Labs'],
     ['Signature Move', fp.signatureMove || 'Dempsey Roll Recon'],
     ['Base', fp.location || 'Egypt'],
-    ['Status', fp.availability || 'Active']
+    ['Availability', fp.availability || 'Active']
   ];
-  document.getElementById('tapeGrid').innerHTML = tapeRows
+  document.getElementById('tapeSpecs').innerHTML = specs
     .map(
       ([k, v]) => `
-      <div class="tape-item">
-        <div class="tape-label">${escapeHtml(k)}</div>
-        <div class="tape-value">${escapeHtml(v)}</div>
+      <div class="tape-spec">
+        <div class="tape-spec-k">${escapeHtml(k)}</div>
+        <div class="tape-spec-v">${escapeHtml(v)}</div>
       </div>`
     )
     .join('');
 
-  // Skills
-  document.getElementById('skillsContainer').innerHTML = (fp.skills || [])
-    .map(
-      (sk) => `
-      <div>
-        <div class="skill-top">
-          <span>${escapeHtml(sk.name)}</span>
-          <span class="skill-pct">${Number(sk.level) || 0}%</span>
-        </div>
-        <div class="skill-bar-bg">
-          <div class="skill-bar-fill" style="width:${Math.min(100, Math.max(0, Number(sk.level) || 0))}%;"></div>
-        </div>
-      </div>`
-    )
+  // Disciplines (clean architectural chips — no cheesy progress bars!)
+  document.getElementById('disciplinesList').innerHTML = (fp.skills || [])
+    .map((sk) => `<span class="discipline-chip">${escapeHtml(sk.name)}</span>`)
     .join('');
 
   renderWriteupFilters();
@@ -127,13 +129,13 @@ function renderWriteupFilters() {
   container.innerHTML = cats
     .map(
       (cat) => `
-      <button class="filter-pill ${cat === activeCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">
+      <button class="cat-tab ${cat === activeCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">
         ${escapeHtml(cat)}
       </button>`
     )
     .join('');
 
-  container.querySelectorAll('.filter-pill').forEach((btn) => {
+  container.querySelectorAll('.cat-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeCategory = btn.dataset.cat;
       renderWriteupFilters();
@@ -143,7 +145,7 @@ function renderWriteupFilters() {
 }
 
 function renderWriteups() {
-  const grid = document.getElementById('writeupsGrid');
+  const container = document.getElementById('writeupsLedger');
   const q = searchQuery.trim().toLowerCase();
   const list = (siteData.writeups || []).filter((w) => {
     const matchCat = activeCategory === 'All' || w.category === activeCategory;
@@ -153,37 +155,37 @@ function renderWriteups() {
   });
 
   if (!list.length) {
-    grid.innerHTML = `<div class="empty-state">No writeups match your filter. Add a new writeup from the Admin Panel.</div>`;
+    container.innerHTML = `<div class="empty-state">No matching writeups found. Upload one from the Admin dashboard.</div>`;
     return;
   }
 
-  grid.innerHTML = list
-    .map(
-      (w) => `
-      <article class="writeup-card" data-id="${escapeHtml(w.id)}">
-        <div>
-          <div class="card-meta-row">
-            <span class="badge badge-crimson">${escapeHtml(w.category || 'Writeup')}</span>
-            <span>${escapeHtml(w.date || '')}</span>
-          </div>
-          <h3 class="card-title">${escapeHtml(w.title)}</h3>
-          <p class="card-excerpt">${escapeHtml(w.excerpt || '')}</p>
+  container.innerHTML = list
+    .map((w, idx) => {
+      const num = String(list.length - idx).padStart(2, '0');
+      return `
+      <article class="writeup-row" data-id="${escapeHtml(w.id)}">
+        <div class="w-index">
+          <strong>LOG ${num}</strong>
+          <span>${escapeHtml((w.date || '').replace(/-/g, '.'))}</span>
         </div>
         <div>
-          <div class="tags-row" style="margin-bottom:14px;">
-            ${(w.tags || []).slice(0, 4).map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}
-          </div>
-          <div class="card-footer">
-            <span>${escapeHtml(w.platform || 'Lab')} · ${escapeHtml(w.difficulty || 'Medium')}</span>
-            <span class="read-cta">Read →</span>
+          <h3 class="w-main-title">${escapeHtml(w.title)}</h3>
+          <p class="w-main-excerpt">${escapeHtml(w.excerpt || '')}</p>
+          <div class="w-tags-inline">
+            ${(w.tags || []).slice(0, 5).map((t) => `<span>#${escapeHtml(t)}</span>`).join('')}
           </div>
         </div>
-      </article>`
-    )
+        <div class="w-meta-col">
+          <div class="w-cat-label">${escapeHtml(w.category || 'Writeup')}</div>
+          <div>${escapeHtml(w.platform || 'Lab')} · ${escapeHtml(w.difficulty || 'Medium')}</div>
+        </div>
+        <div class="w-arrow">↗</div>
+      </article>`;
+    })
     .join('');
 
-  grid.querySelectorAll('.writeup-card').forEach((card) => {
-    card.addEventListener('click', () => openWriteupModal(card.dataset.id));
+  container.querySelectorAll('.writeup-row').forEach((row) => {
+    row.addEventListener('click', () => openWriteupModal(row.dataset.id));
   });
 }
 
@@ -191,32 +193,29 @@ function renderProjects() {
   const grid = document.getElementById('projectsGrid');
   const projects = siteData.projects || [];
   if (!projects.length) {
-    grid.innerHTML = `<div class="empty-state">No projects yet. Add your first project in the Admin Panel.</div>`;
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No projects yet.</div>`;
     return;
   }
 
   grid.innerHTML = projects
-    .map((p) => {
-      const bannerStyle = p.image
-        ? `style="background-image:linear-gradient(180deg, rgba(17,16,15,0.35), rgba(17,16,15,0.92)), url('${escapeHtml(p.image)}');"`
-        : '';
+    .map((p, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
       return `
-      <article class="project-card">
-        <div class="project-banner" ${bannerStyle}>
-          <div class="card-meta-row">
-            <span class="badge badge-gold">${escapeHtml(p.category || 'Security')}</span>
-            <span class="badge badge-green">${escapeHtml(p.status || 'Active')}</span>
+      <article class="project-cell">
+        <div>
+          <div class="project-top-row">
+            <span>CASE ${num} // ${escapeHtml(p.category || 'SECURITY')}</span>
+            <span class="project-status">${escapeHtml(p.status || 'ACTIVE')}</span>
           </div>
-          <h3 class="project-banner-title">${escapeHtml(p.title)}</h3>
+          <h3 class="project-name">${escapeHtml(p.title)}</h3>
+          <p class="project-desc">${escapeHtml(p.description || '')}</p>
+          ${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="project-thumb" loading="lazy" />` : ''}
         </div>
-        <div class="project-body">
-          <p style="color:var(--text-secondary);font-size:0.91rem;line-height:1.6;">${escapeHtml(p.description || '')}</p>
-          <div class="tags-row">
-            ${(p.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
-          </div>
-          <div class="project-links">
-            ${p.githubUrl ? `<a href="${escapeHtml(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub ↗</a>` : ''}
-            ${p.liveUrl ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-crimson">Live ↗</a>` : ''}
+        <div class="project-foot">
+          <div class="project-stack">${(p.tags || []).join(' · ')}</div>
+          <div class="project-actions">
+            ${p.githubUrl ? `<a href="${escapeHtml(p.githubUrl)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : ''}
+            ${p.liveUrl ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Live ↗</a>` : ''}
           </div>
         </div>
       </article>`;
@@ -225,46 +224,51 @@ function renderProjects() {
 }
 
 function renderCertificates() {
-  const grid = document.getElementById('certsGrid');
+  const list = document.getElementById('certsList');
   const certs = siteData.certificates || [];
   if (!certs.length) {
-    grid.innerHTML = `<div class="empty-state">No certificates added yet.</div>`;
+    list.innerHTML = `<div class="empty-state">No certificates added yet.</div>`;
     return;
   }
 
-  grid.innerHTML = certs
+  list.innerHTML = certs
     .map(
       (c) => `
-      <article class="cert-card">
-        <div class="cert-rank">${escapeHtml(c.rank || 'CERTIFIED')}</div>
-        <h3 class="cert-title">${escapeHtml(c.title)}</h3>
-        <div class="cert-issuer">${escapeHtml(c.issuer || '')}</div>
-        <div class="cert-meta">
-          <span>${escapeHtml(c.date || '')}${c.credentialId ? ` · ${escapeHtml(c.credentialId)}` : ''}</span>
-          ${c.verifyUrl ? `<a href="${escapeHtml(c.verifyUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:700;">Verify ↗</a>` : ''}
+      <div class="cert-row">
+        <div class="cert-belt-tag">${escapeHtml(c.rank || 'CERTIFIED')}</div>
+        <div>
+          <div class="cert-name">${escapeHtml(c.title)}</div>
+          <div class="cert-issuer-sub">${escapeHtml(c.issuer || '')}</div>
         </div>
-      </article>`
+        <div class="cert-id-col">${escapeHtml(c.date || '')}${c.credentialId ? ` · ${escapeHtml(c.credentialId)}` : ''}</div>
+        <div class="cert-verify">
+          ${c.verifyUrl ? `<a href="${escapeHtml(c.verifyUrl)}" target="_blank" rel="noopener noreferrer">VERIFY ↗</a>` : '—'}
+        </div>
+      </div>`
     )
     .join('');
 }
 
 function renderSocials() {
-  const grid = document.getElementById('socialsGrid');
+  const strip = document.getElementById('socialsStrip');
   const socials = siteData.socials || [];
   if (!socials.length) {
-    grid.innerHTML = `<div class="empty-state">No social links configured yet.</div>`;
+    strip.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No social links configured.</div>`;
     return;
   }
 
-  grid.innerHTML = socials
+  strip.innerHTML = socials
     .map(
       (soc) => `
-      <a href="${escapeHtml(soc.url)}" target="_blank" rel="noopener noreferrer" class="social-card">
-        <div class="social-icon-box">${escapeHtml(soc.icon || soc.platform.slice(0, 2).toUpperCase())}</div>
-        <div>
-          <div class="social-label">${escapeHtml(soc.label || soc.platform)}</div>
-          <div class="social-handle">${escapeHtml(soc.handle || soc.url)}</div>
+      <a href="${escapeHtml(soc.url)}" target="_blank" rel="noopener noreferrer" class="social-link-cell">
+        <div class="social-left">
+          <span class="social-code">${escapeHtml(soc.icon || soc.platform.slice(0, 2).toUpperCase())}</span>
+          <div>
+            <div class="social-name">${escapeHtml(soc.label || soc.platform)}</div>
+            <div class="social-handle">${escapeHtml(soc.handle || soc.url)}</div>
+          </div>
         </div>
+        <span class="social-arrow">↗</span>
       </a>`
     )
     .join('');
@@ -274,14 +278,32 @@ function openWriteupModal(id) {
   const w = (siteData.writeups || []).find((item) => item.id === id);
   if (!w) return;
 
+  document.getElementById('modalMeta').textContent =
+    `${w.category || 'Writeup'}  ·  ${w.platform || 'Lab'}  ·  ${w.difficulty || 'Medium'}  ·  ${w.date || ''}`;
   document.getElementById('modalTitle').textContent = w.title;
-  document.getElementById('modalBadges').innerHTML = `
-    <span class="badge badge-crimson">${escapeHtml(w.category || 'Writeup')}</span>
-    <span class="badge badge-gold">${escapeHtml(w.platform || 'Lab')}</span>
-    <span class="badge badge-neutral">${escapeHtml(w.difficulty || 'Medium')}</span>
-    <span class="badge badge-neutral">${escapeHtml(w.date || '')}</span>
-  `;
-  document.getElementById('modalContent').innerHTML = renderMarkdown(w.content || w.excerpt || '');
+
+  const contentEl = document.getElementById('modalContent');
+  contentEl.innerHTML = renderMarkdown(w.content || w.excerpt || '');
+
+  // Attach Copy buttons to code blocks
+  contentEl.querySelectorAll('pre').forEach((pre) => {
+    const btn = document.createElement('button');
+    btn.className = 'copy-code-btn';
+    btn.textContent = 'COPY';
+    btn.addEventListener('click', () => {
+      const code = pre.querySelector('code')?.textContent || pre.textContent;
+      navigator.clipboard?.writeText(code).then(() => {
+        btn.textContent = 'COPIED';
+        setTimeout(() => (btn.textContent = 'COPY'), 1500);
+      });
+    });
+    pre.appendChild(btn);
+  });
+
+  const body = document.getElementById('readerBody');
+  body.scrollTop = 0;
+  document.getElementById('readerProgress').style.width = '0%';
+
   document.getElementById('writeupModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 
@@ -298,6 +320,51 @@ function closeWriteupModal() {
   }
 }
 
+/* Command Palette (Ctrl+K) */
+function openCmdPalette() {
+  const modal = document.getElementById('cmdModal');
+  const input = document.getElementById('cmdInput');
+  modal.classList.add('open');
+  input.value = '';
+  renderCmdResults('');
+  setTimeout(() => input.focus(), 40);
+}
+
+function closeCmdPalette() {
+  document.getElementById('cmdModal').classList.remove('open');
+}
+
+function renderCmdResults(query) {
+  const q = query.trim().toLowerCase();
+  const items = [
+    ...(siteData.writeups || []).map((w) => ({
+      label: w.title,
+      kind: `Writeup · ${w.category}`,
+      action: () => { closeCmdPalette(); openWriteupModal(w.id); }
+    })),
+    ...(siteData.projects || []).map((p) => ({
+      label: p.title,
+      kind: `Project · ${p.category}`,
+      action: () => { closeCmdPalette(); location.hash = '#projects'; }
+    })),
+    { label: 'Tale of the Tape (Fighter Dossier)', kind: 'Section', action: () => { closeCmdPalette(); location.hash = '#dossier'; } },
+    { label: 'Open Corner Admin Dashboard', kind: 'Admin', action: () => { location.href = './admin.html'; } }
+  ];
+
+  const filtered = items.filter((it) => !q || `${it.label} ${it.kind}`.toLowerCase().includes(q));
+  const box = document.getElementById('cmdResults');
+  box.innerHTML = filtered.length
+    ? filtered
+        .slice(0, 10)
+        .map((it, i) => `<div class="cmd-item" data-i="${i}"><span>${escapeHtml(it.label)}</span><span>${escapeHtml(it.kind)}</span></div>`)
+        .join('')
+    : `<div class="empty-state" style="padding:24px;">No matches</div>`;
+
+  box.querySelectorAll('.cmd-item').forEach((el) => {
+    el.addEventListener('click', () => filtered[Number(el.dataset.i)].action());
+  });
+}
+
 function checkDeepLinkWriteup() {
   if (location.hash.startsWith('#writeup=')) {
     const id = decodeURIComponent(location.hash.slice('#writeup='.length));
@@ -311,7 +378,7 @@ function bindEvents() {
     const next = current === 'night' ? 'day' : 'night';
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('tiv3_theme', next);
-    updateThemeIcon(next);
+    updateThemeLabel(next);
   });
 
   document.getElementById('writeupSearch').addEventListener('input', (e) => {
@@ -323,18 +390,38 @@ function bindEvents() {
   document.getElementById('writeupModal').addEventListener('click', (e) => {
     if (e.target.id === 'writeupModal') closeWriteupModal();
   });
+
+  document.getElementById('readerBody').addEventListener('scroll', (e) => {
+    const el = e.target;
+    const pct = el.scrollHeight > el.clientHeight
+      ? (el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100
+      : 0;
+    document.getElementById('readerProgress').style.width = `${pct}%`;
+  });
+
+  // Command palette
+  document.getElementById('cmdOpenBtn').addEventListener('click', openCmdPalette);
+  document.getElementById('cmdModal').addEventListener('click', (e) => {
+    if (e.target.id === 'cmdModal') closeCmdPalette();
+  });
+  document.getElementById('cmdInput').addEventListener('input', (e) => renderCmdResults(e.target.value));
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeWriteupModal();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openCmdPalette();
+    } else if (e.key === 'Escape') {
+      closeWriteupModal();
+      closeCmdPalette();
+    }
   });
 
-  document.getElementById('mobileMenuBtn').addEventListener('click', () => {
-    document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('mobileToggleBtn').addEventListener('click', () => {
+    document.getElementById('navMenu').classList.toggle('open');
   });
 
-  document.querySelectorAll('.nav-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      document.getElementById('navLinks').classList.remove('open');
-    });
+  document.querySelectorAll('.nav-item').forEach((link) => {
+    link.addEventListener('click', () => document.getElementById('navMenu').classList.remove('open'));
   });
 
   const clearBtn = document.getElementById('clearDraftBtn');
