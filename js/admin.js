@@ -9,6 +9,7 @@ async function init() {
 
   populateProfileForm();
   renderWriteupsList();
+  renderHofList();
   renderProjectsList();
   renderCertsList();
   renderSocialsList();
@@ -18,7 +19,7 @@ async function init() {
 
   // Deep link to tab via hash (e.g. admin.html#writeups)
   const hashTab = location.hash.replace('#', '');
-  if (['profile', 'writeups', 'projects', 'certificates', 'socials', 'github'].includes(hashTab)) {
+  if (['profile', 'writeups', 'hof', 'projects', 'certificates', 'socials', 'github'].includes(hashTab)) {
     switchTab(hashTab);
   }
 }
@@ -54,6 +55,8 @@ function persistDraft(silent = false) {
 
 function updateTabCounts() {
   document.getElementById('countWriteups').textContent = (data.writeups || []).length;
+  const hofCountEl = document.getElementById('countHof');
+  if (hofCountEl) hofCountEl.textContent = (data.hallOfFame || []).length;
   document.getElementById('countProjects').textContent = (data.projects || []).length;
   document.getElementById('countCerts').textContent = (data.certificates || []).length;
   document.getElementById('countSocials').textContent = (data.socials || []).length;
@@ -83,7 +86,7 @@ function populateProfileForm() {
   setVal('pRoles', (s.roles || []).join(', '));
   setVal('pBio', s.bio);
   setVal('pQuote', s.quote);
-  setVal('pHeroImage', s.heroImage);
+  setVal('pContactEmail', s.contactEmail || 'contact@tiv3.sec');
   setVal('pFooterText', s.footerText);
 
   setVal('fpWeightClass', fp.weightClass);
@@ -133,7 +136,7 @@ function saveProfileFromForm() {
     .filter(Boolean);
   data.site.bio = getVal('pBio');
   data.site.quote = getVal('pQuote');
-  data.site.heroImage = getVal('pHeroImage') || './assets/ippo-hero.jpg';
+  data.site.contactEmail = getVal('pContactEmail') || 'contact@tiv3.sec';
   data.site.footerText = getVal('pFooterText');
 
   data.fighterProfile.weightClass = getVal('fpWeightClass');
@@ -245,6 +248,92 @@ function saveWriteup() {
 
   resetWriteupForm();
   renderWriteupsList();
+  persistDraft();
+}
+
+/* ==========================================================================
+   TAB 2B: HALL OF FAME / DISCLOSURES
+   ========================================================================== */
+function renderHofList() {
+  const list = document.getElementById('hofAdminList');
+  if (!list) return;
+  const items = data.hallOfFame || [];
+  if (!items.length) {
+    list.innerHTML = `<div class="empty-state">No disclosures yet.</div>`;
+    return;
+  }
+
+  list.innerHTML = items
+    .map(
+      (h) => `
+      <div class="item-row">
+        <div class="item-row-info">
+          <div class="item-row-title">[${escapeHtml(h.severity)}] ${escapeHtml(h.program)}</div>
+          <div class="item-row-sub">${escapeHtml(h.vulnerability)} • ${escapeHtml(h.platform || '')} • ${escapeHtml(h.date || '')}</div>
+        </div>
+        <div class="item-row-actions">
+          <button class="btn btn-sm btn-outline h-edit" data-id="${escapeHtml(h.id)}">Edit</button>
+          <button class="btn btn-sm btn-danger h-del" data-id="${escapeHtml(h.id)}">Delete</button>
+        </div>
+      </div>`
+    )
+    .join('');
+
+  list.querySelectorAll('.h-edit').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const h = data.hallOfFame.find((x) => x.id === btn.dataset.id);
+      if (!h) return;
+      document.getElementById('hofFormHeading').textContent = `Editing: ${h.program}`;
+      setVal('hId', h.id);
+      setVal('hProgram', h.program);
+      setVal('hSeverity', h.severity);
+      setVal('hVuln', h.vulnerability);
+      setVal('hPlatform', h.platform);
+      setVal('hDate', h.date);
+      setVal('hStatus', h.status);
+    });
+  });
+
+  list.querySelectorAll('.h-del').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!confirm('Delete this Hall of Fame entry?')) return;
+      data.hallOfFame = data.hallOfFame.filter((x) => x.id !== btn.dataset.id);
+      renderHofList();
+      persistDraft();
+    });
+  });
+}
+
+function resetHofForm() {
+  document.getElementById('hofFormHeading').textContent = 'Add / Edit Bug Disclosure';
+  ['hId', 'hProgram', 'hVuln', 'hPlatform', 'hDate', 'hStatus'].forEach((id) => setVal(id, ''));
+  setVal('hSeverity', 'Medium');
+}
+
+function saveHof() {
+  const program = getVal('hProgram');
+  const vulnerability = getVal('hVuln');
+  if (!program || !vulnerability) return showToast('Enter Program and Vulnerability.', true);
+  if (!data.hallOfFame) data.hallOfFame = [];
+  const existingId = getVal('hId');
+  const item = {
+    id: existingId || `hof-${Date.now()}`,
+    program,
+    severity: getVal('hSeverity') || 'Medium',
+    vulnerability,
+    platform: getVal('hPlatform') || 'Private',
+    date: getVal('hDate') || new Date().toISOString().slice(0, 7),
+    status: getVal('hStatus') || 'Resolved & Acknowledged',
+    link: ''
+  };
+  if (existingId) {
+    const idx = data.hallOfFame.findIndex((x) => x.id === existingId);
+    if (idx !== -1) data.hallOfFame[idx] = item;
+  } else {
+    data.hallOfFame.unshift(item);
+  }
+  resetHofForm();
+  renderHofList();
   persistDraft();
 }
 
@@ -608,6 +697,12 @@ function bindEvents() {
     };
     reader.readAsText(file);
   });
+
+  // Hall of Fame
+  const saveHofBtn = document.getElementById('saveHofBtn');
+  if (saveHofBtn) saveHofBtn.addEventListener('click', saveHof);
+  const cancelHofBtn = document.getElementById('cancelHofBtn');
+  if (cancelHofBtn) cancelHofBtn.addEventListener('click', resetHofForm);
 
   // Projects
   document.getElementById('newProjectBtn').addEventListener('click', resetProjectForm);
