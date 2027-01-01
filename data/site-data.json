@@ -1,0 +1,292 @@
+{
+  "site": {
+    "brandName": "TIV3",
+    "jpTag": "はじめの一歩 // KAMOGAWA CYBER GYM",
+    "fighterName": "Muhamed Ashraf",
+    "heroHeadline": "MUHAMED ASHRAF",
+    "heroSubHighlight": "FIGHTING SPIRIT IN CYBERSECURITY",
+    "roundBadge": "ROUND 01 // ACTIVE IN THE RING",
+    "roles": [
+      "Cybersecurity Engineer",
+      "Bug Hunter",
+      "Digital Forensics Investigator"
+    ],
+    "bio": "Cybersecurity Engineer, Bug Bounty Hunter, and Digital Forensics Investigator. Just like Ippo stepping into the ring with relentless discipline, I hunt vulnerabilities, dissect malware internals, and trace digital evidence down to the last byte.",
+    "quote": "\"What does it mean to be strong?\" — Discipline in every recon, precision in every investigation, zero quit in the ring.",
+    "heroImage": "./assets/ippo-hero.jpg",
+    "footerText": "TIV3 // MUHAMED ASHRAF — BUILT WITH FIGHTING SPIRIT",
+    "stats": [
+      {
+        "label": "Writeups",
+        "value": "05+"
+      },
+      {
+        "label": "Projects",
+        "value": "03+"
+      },
+      {
+        "label": "Specialties",
+        "value": "DFIR / BB"
+      },
+      {
+        "label": "Status",
+        "value": "K.O. READY"
+      }
+    ]
+  },
+  "fighterProfile": {
+    "weightClass": "Featherweight // Offensive & DFIR",
+    "stance": "Peek-a-Boo (Defense -> Counter-Attack)",
+    "gym": "TIV3 Security Labs",
+    "signatureMove": "Dempsey Roll Recon & Artifact Extraction",
+    "location": "Egypt // Global Remote",
+    "availability": "Open for Bug Bounty, DFIR & Security Engineering",
+    "skills": [
+      {
+        "name": "Web & API Bug Hunting (OWASP / Business Logic)",
+        "level": 92
+      },
+      {
+        "name": "Digital Forensics & Incident Response (DFIR)",
+        "level": 90
+      },
+      {
+        "name": "Red Team & Adversary Emulation (MITRE ATT&CK)",
+        "level": 85
+      },
+      {
+        "name": "OSINT & Threat Intelligence",
+        "level": 88
+      },
+      {
+        "name": "Windows Internals, Win32 API & Hardening Audits",
+        "level": 84
+      },
+      {
+        "name": "Security Automation (Python / Bash / PowerShell)",
+        "level": 89
+      }
+    ]
+  },
+  "writeups": [
+    {
+      "id": "w-dfir-metadata",
+      "title": "Tracking Down a Cat Kidnapper Using Hidden File Metadata — Intro to Digital Forensics",
+      "category": "Digital Forensics",
+      "platform": "TryHackMe",
+      "difficulty": "Easy",
+      "date": "2026-12-30",
+      "readTime": "6 min",
+      "tags": [
+        "DFIR",
+        "Chain of Custody",
+        "EXIF",
+        "PDF Metadata",
+        "Python"
+      ],
+      "excerpt": "Hands-on digital forensics investigation extracting hidden PDF /Info metadata and JPEG EXIF GPS coordinates to unmask a suspect.",
+      "content": "# Tracking Down a Cat Kidnapper Using Hidden File Metadata — TryHackMe: Intro to Digital Forensics (Writeup)\n\n**Platform:** TryHackMe  \n**Room:** Intro to Digital Forensics (`introdigitalforensics`)  \n**Track:** Digital Forensics & Incident Response (DFIR)  \n**Difficulty / Strength:** Easy (100% Hands-On Metadata & EXIF Investigation)  \n**Topics:** Digital Forensics Process, Chain of Custody, PDF Metadata (`pdfinfo`), Image EXIF & GPS Geolocation (`exiftool` / Python)  \n\n---\n\nHave you ever sent someone a photo or a PDF and assumed they could only see what's visibly on the page?\n\nThat assumption has gotten more real-world criminals caught than you might think. Every time you snap a photo on a phone or camera, or export a Word document to PDF, your device quietly staples invisible \"sticky notes\" onto the back of the file—things like your username, the exact camera model, the timestamp, and sometimes even your exact GPS coordinates.\n\nIn TryHackMe's **Intro to Digital Forensics** room, we step into a mini case: someone kidnapped a cat and sent a ransom note (`ransom-letter.pdf`) along with a photo (`letter-image.jpg`). Our job is to figure out who sent it, what camera they used, and *where* they took the picture.\n\n---\n\n## 1. Quick Foundations: Evidence & Chain of Custody\n\nBefore touching the files, Tasks 1 and 2 cover the basics of handling digital evidence:\n- Looking at the crime-scene desk illustration in Task 1, the obvious digital evidence sitting right in front of us is the **`laptop`** (alongside mobile devices, routers, and external drives—anything that stores digital artifacts).\n- In Task 2, we cover the single most important legal document in forensics: the **`chain of custody`**.\n\nThink of **chain of custody** like tracking a high-value package with a signature required at every single handoff. If a detective collects a hard drive, hands it to an analyst, and nobody writes down *who* held it, *when*, and *whether its cryptographic hash changed*, a defense lawyer can get the entire piece of evidence thrown out of court in five seconds.\n\n---\n\n## 2. Hands-On Investigation: Inspecting the Ransom Note & Photo\n\nInstead of firing up a full AttackBox VM, I downloaded the task archive (`ransom-lettter-2-1645608985174.zip`) locally and unzipped it. Inside were three files:\n- `ransom-letter.doc`\n- `ransom-letter.pdf`\n- `letter-image.jpg`\n\nHere is the actual photo attached to the ransom note:\n\n*The actual `letter-image.jpg` from the task files—looks completely innocent on the surface.*\n\nOn Linux, you'd typically run `pdfinfo ransom-letter.pdf` and `exiftool letter-image.jpg`. Since I was on Windows, I ran a quick Python one-liner using `re` and `Pillow` (`PIL.ExifTags`) to pull both the PDF `/Info` dictionary and the JPEG EXIF tags directly:\n\n```python\nimport re, pathlib\nfrom PIL import Image, ExifTags\n\nbase = pathlib.Path(\"forensics\")\n\n# 1. Inspect PDF Info metadata\npdf_bytes = (base / \"ransom-letter.pdf\").read_bytes()\nprint(\"PDF Info:\", re.findall(rb\"/(Author|Title)\\s*\\(([^)]+)\\)\", pdf_bytes))\n\n# 2. Inspect JPEG EXIF metadata (Camera + GPS)\nimg = Image.open(base / \"letter-image.jpg\")\nexif = img._getexif() or {}\nfor k, v in exif.items():\n    tag = ExifTags.TAGS.get(k, k)\n    if tag in (\"Make\", \"Model\", \"GPSInfo\"):\n        if tag == \"GPSInfo\":\n            print(\"GPSInfo:\", {ExifTags.GPSTAGS.get(gk, gk): gv for gk, gv in v.items()})\n        else:\n            print(f\"{tag}: {v}\")\n```\n\nAnd here is the exact raw output that came back in half a second:\n\n```text\nPDF Info: [(b'Title', b'Pay NOW'), (b'Author', b'Ann Gree Shepherd')]\nGPSInfo: {\n  'GPSLatitudeRef': 'N',\n  'GPSLatitude': (51.0, 30.8650507, 0.0),\n  'GPSLongitudeRef': 'W',\n  'GPSLongitude': (0.0, 5.6455754, 0.0),\n  'GPSTimeStamp': (13.0, 37.0, 33.0)\n}\nMake : Canon\nModel : Canon EOS R6\n```\n\nHold everything. The kidnapper exported the ransom note from Microsoft Word without stripping the document properties—leaving their full name right in the `/Author` field—AND left GPS tagging turned on in their camera!\n\n![Investigating the GPS coordinates](https://media.giphy.com/media/26n6WywJyh39n1pBu/giphy.gif)\n*Zooming in on those GPS coordinates like a detective.*\n\n---\n\n## 3. Turning Raw GPS Coordinates Into a Street Address\n\nLet's convert those raw degrees and decimal minutes into standard decimal coordinates:\n- **Latitude:** `51 + (30.8650507 / 60)` = **`51.514418° N`**\n- **Longitude:** `-(0 + (5.6455754 / 60))` = **`-0.094093° W`**\n\nDrop `51.514418, -0.094093` (or `51°30'51.9\"N 0°05'38.7\"W`) straight into Google Maps or OpenStreetMap, and it pins an exact spot in central London right on **`Milk Street`**!\n\n### Case Closed — All 3 Findings:\n- **Author of `ransom-letter.pdf`:** `Ann Gree Shepherd`\n- **Street where the photo was taken:** `Milk Street`\n- **Camera Model Name:** `Canon EOS R6`\n\n![Ladies and gentlemen, we got him](https://media.giphy.com/media/iOm1xOSfAtPzmPXJqH/giphy.gif)\n*Never forget to strip your metadata—and as a defender/investigator, always check it first.*\n\n---\n\n## Final Thoughts\n\nEven though **Intro to Digital Forensics** is an **Easy** room, it's one of the most memorable beginner labs on TryHackMe because the lesson sticks immediately. In real OSINT and DFIR investigations, metadata leaks from PDFs, Office docs, and JPEGs still expose internal usernames, software versions, and physical locations every single day.\n\nNext and final writeup in this 5-part series: **Pyramid Of Pain**—how defenders make life miserable for attackers by shifting from blocking hashes to detecting TTPs!\n\n---\n\n<!--\nMEDIUM PUBLISHING NOTES (Delete this comment block before publishing):\n- Suggested Tags: Cybersecurity, TryHackMe, Digital Forensics, OSINT, Python\n- Upload `images/evidence_letter_image.jpg` directly into the Medium editor where referenced.\n- Medium auto-embeds the 2 GIPHY links automatically when pasted on their own line.\n-->"
+    },
+    {
+      "id": "w-winapi-malware",
+      "title": "How Malware Talks to Windows Behind the Scenes — Introduction to Windows API",
+      "category": "Red Team",
+      "platform": "TryHackMe",
+      "difficulty": "Medium",
+      "date": "2026-12-29",
+      "readTime": "8 min",
+      "tags": [
+        "Windows API",
+        "Malware Dev",
+        "Win32",
+        "P/Invoke",
+        "ASLR"
+      ],
+      "excerpt": "Breaking down User Mode vs Kernel Mode, DLLs, ASLR, and how offensive tools leverage official Win32 APIs for keylogging and shellcode execution.",
+      "content": "# How Malware Talks to Windows Behind the Scenes — TryHackMe: Introduction to Windows API (Writeup)\n\n**Platform:** TryHackMe  \n**Room:** Introduction to Windows API (`windowsapi`)  \n**Path:** Red Teaming  \n**Difficulty / Strength:** Medium (Technical / Malware Dev Fundamentals)  \n**Topics:** User vs. Kernel Mode, Win32 API, P/Invoke, ASLR, Keyloggers, Shellcode Launchers  \n\n---\n\nWhen I first started digging into the Red Teaming path on TryHackMe, I kept seeing people talk about \"abusing the Windows API\" like it was some secret dark magic. Honestly? Before this room, I used to think malware had to write crazy low-level assembly just to do basic stuff like logging keystrokes or running shellcode.\n\nTurns out, Windows already hands programs almost every tool they need on a silver platter. Malware doesn't always \"break\" Windows—half the time it just uses the exact same official doors that Notepad and Chrome use.\n\nHere is my breakdown of the **Introduction to Windows API** room, explained in plain English with the mental models that actually made it stick for me.\n\n---\n\n## 1. User Mode vs. Kernel Mode (The Restaurant Rule)\n\nWindows splits everything running on your machine into two worlds: **User Mode** and **Kernel Mode**.\n\nThink of it like eating at a restaurant:\n- **User Mode** is the dining area. Your browser, Word, Discord, and your C#/Python scripts all sit here. You don't get to walk into the kitchen and touch the stove (the hardware/CPU/memory directly). If you knock over your glass of water (an app crashes), only your table gets wet—the restaurant keeps running.\n- **Kernel Mode** is the kitchen. The OS core and device drivers live here. They have full, unrestricted access to the hardware. If something catches fire in the kitchen (a kernel crash), the whole restaurant shuts down—hello, Blue Screen of Death (BSOD).\n\nNow here is the part that tripped me up at first: **Does right-clicking a program and hitting \"Run as Administrator\" put it in Kernel Mode?**\n\nNope. **Still User Mode.** Going back to the restaurant analogy, being an Administrator just means you're a VIP customer who can order off the secret menu—you still aren't allowed behind the counter to cook.\n\n![Wait, even Administrator is still User Mode?!](https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif)\n*Me realizing \"Run as Administrator\" still doesn't give you Kernel Mode.*\n\nSo how does a User Mode app ask the Kernel to open a file, allocate memory, or draw a window? Through **System Calls**, and the friendly wrapper that sits in front of them is the **Windows API (Win32 API)**.\n\n---\n\n## 2. Headers, DLLs, and Why ASLR Exists\n\nWhen developers write C or C++ code on Windows, they don't manually hunt down every single Windows function. They include header files:\n- **`windows.h`** is the master parent header file that pulls in the core Windows headers.\n- **`winuser.h`** is the specific header that defines `User32.dll` structures and UI-related functions.\n\nBehind the scenes, the actual compiled code for these functions lives inside **DLLs** (Dynamic Link Libraries) like `kernel32.dll`, `user32.dll`, and `ntdll.dll`.\n\nOne security defense the room brings up is **ASLR (Address Space Layout Randomization)**. Imagine a burglar who memorized that the safe is always in Apartment 402. ASLR is like a building manager who scrambles all the apartment numbers every time the building reopens. Because memory addresses shift on every reboot, an attacker can't just hardcode where a DLL function lives—they have to ask Windows to resolve it dynamically.\n\nAnd if you're using **.NET (C# / PowerShell)** instead of C/C++, Windows gives you **P/Invoke (Platform Invoke)** under the **`System`** namespace (specifically `System.Runtime.InteropServices`). You use the **`DllImport`** attribute and mark the method as **`external`** (`extern`) to borrow unmanaged Win32 functions straight from DLLs.\n\n---\n\n## 3. Decoding Those Weird API Suffixes (`A`, `W`, `Ex`)\n\nIf you've ever looked at Windows documentation and wondered why there's `CreateFileA`, `CreateFileW`, and `VirtualAllocEx`, it's actually super simple once you see the pattern:\n- **`A`** at the end = **ANSI** string encoding (8-bit characters).\n- **`W`** at the end = **Wide / Unicode** encoding (UTF-16).\n- **`Ex`** at the end = **Extended** functionality (an upgraded version of an older API with extra parameters—for example, `VirtualAllocEx` lets you allocate memory inside a *remote* process instead of just your own).\n\nInside `VirtualAlloc`, Windows also uses hex flags to tell the OS *how* to allocate memory. For instance, passing `0x00080000` corresponds to **`MEM_RESET`**, which tells Windows you don't care about the old data in that memory range anymore.\n\n---\n\n## 4. The Two API Calls Red Teamers Love Most\n\nIf you remember only two functions from Task 8, make it these two:\n1. **`LoadLibraryA`** — Loads a specific DLL into your running process's address space.\n2. **`GetProcAddress`** — Looks inside a loaded DLL and hands you the exact memory address of an exported function.\n\nWhy do malware authors love this combo? Because instead of listing suspicious functions in their binary's Import Address Table (where antivirus scanners immediately flag them), they can dynamically load the DLL and resolve the function at runtime—bypassing basic static checks and working cleanly around ASLR.\n\n---\n\n## 5. Malware Case Study: Reading Real Offensive Code\n\nTask 9 was easily the best part of the room. Instead of just memorizing definitions, we actually read two C# snippets (a keylogger and a shellcode launcher) and mapped out what each Windows API call was doing.\n\n### Case A: The Keylogger (Tapping the Hotel Switchboard)\nThink of a keylogger like someone quietly plugging into a hotel's front-desk phone line. Every call still reaches the guest, so nobody notices, while a copy gets written down.\n\nIn the C# keylogger, four Win32 calls did the heavy lifting:\n1. **`GetCurrentProcess`** — Grabs a pseudo-handle to the currently running process.\n2. **`GetModuleHandle`** — Turns that into a handle to the current module so Windows knows who is registering the hook.\n3. **`SetWindowsHookEx`** — Installs the actual hook (listening for keyboard events globally).\n4. **`UnhookWindowsHookEx`** — Cleans up and removes the hook when finished.\n\n### Case B: The Shellcode Launcher (Renting an Office & Hiring a Worker)\nThis one clicked instantly when I thought of it like setting up a pop-up office:\n1. **`VirtualAlloc`** — *\"Rent an empty room.\"* Reserves and commits a chunk of memory inside the process (marked readable, writable, and executable).\n2. **`Marshal.Copy`** — *\"Move your boxes into the room.\"* Copies the raw shellcode byte array from managed .NET memory into that newly allocated unmanaged memory space.\n3. **`CreateThread`** — *\"Hire a worker to start running the job.\"* Spawns a new execution thread pointing straight at the start of the shellcode in memory.\n4. **`WaitForSingleObject`** — *\"Wait outside until the job is done.\"* Keeps the main program alive so it doesn't exit and kill the shellcode thread prematurely.\n\n![Mind blown seeing how 4 legit Windows calls run shellcode](https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif)\n*Four completely legitimate Windows API calls—and together, they're a working shellcode runner.*\n\n---\n\n## Final Thoughts & Room Proof\n\nThis room is a solid **Medium** entry point into Red Teaming. You don't need to be a C++ wizard to get value out of it—just understanding *why* `VirtualAlloc` + `CreateThread` or `LoadLibraryA` + `GetProcAddress` show up everywhere in malware analysis and EDR alerts makes future Red Team rooms ten times easier to follow.\n\nHere's the final completion screen after wrapping up all 10 tasks:\n\n\n![Cheers to finishing the room](https://media.giphy.com/media/g9582DNuQppxC/giphy.gif)\n\nIf you're working through TryHackMe's Red Teaming path too, drop a comment with which API call tripped you up the most. On to the next room!\n\n---\n\n<!--\nMEDIUM PUBLISHING NOTES (Delete this comment block before publishing):\n- Suggested Tags: Cybersecurity, TryHackMe, Red Teaming, Windows API, Malware Analysis\n- Upload `images/room_completed_windows_api.png` directly into the Medium editor where referenced.\n- Medium auto-embeds the 3 GIPHY links automatically when pasted on their own line (or as images).\n-->"
+    },
+    {
+      "id": "w-redteam-cti",
+      "title": "Thinking Like a Real Adversary — Red Team Threat Intel & MITRE ATT&CK",
+      "category": "Red Team",
+      "platform": "TryHackMe",
+      "difficulty": "Medium",
+      "date": "2026-12-28",
+      "readTime": "7 min",
+      "tags": [
+        "CTI",
+        "TIBER-EU",
+        "MITRE ATT&CK",
+        "Carbanak",
+        "APT41"
+      ],
+      "excerpt": "Using Cyber Threat Intelligence like scouting a boxing opponent: mapping Carbanak and APT41 TTPs with MITRE ATT&CK Navigator.",
+      "content": "# Thinking Like a Real Adversary: TryHackMe Red Team Threat Intel (Writeup)\n\n**Platform:** TryHackMe  \n**Room:** Red Team Threat Intel (`redteamthreatintel`)  \n**Path:** Red Teaming  \n**Difficulty / Strength:** Medium (Adversary Emulation & Threat Intelligence)  \n**Topics:** Cyber Threat Intelligence (CTI), TIBER-EU, MITRE ATT&CK Navigator, Carbanak (`G0008`), APT41 (`G0096`), Kill Chain Mapping  \n\n---\n\nFor a long time, I thought Cyber Threat Intelligence (CTI) was strictly a Blue Team thing. You know—SOC analysts staring at dashboards, blocking malicious IPs, and writing reports about APT groups.\n\nTurns out I had it half-right. Red Teams rely heavily on Threat Intel too, just from the opposite side of the table. Instead of launching random exploits and hoping something pops a shell, a mature Red Team asks: *\"Who would realistically attack this specific company, and how do they actually operate?\"*\n\nThink of it like preparing a boxing match. If your opponent is a southpaw who always throws a left hook after a jab, you don't want your sparring partner throwing random kicks—you want them mimicking *that exact fighter*. That's what **adversary emulation** is, and that's what this TryHackMe room is all about.\n\n---\n\n## 1. Why Frameworks Like TIBER-EU Matter\n\nBefore jumping into the hands-on tasks, the room introduces **TIBER-EU** (Threat Intelligence-Based Ethical Red Teaming), a European framework built originally for the financial sector.\n\nThe core idea is simple: before the Red Team even touches a keyboard, a Threat Intelligence provider builds a realistic threat profile of the target organization. Then the Red Team uses that intelligence to emulate real-world threat actors—testing whether the Blue Team can actually spot and stop the kinds of attacks they're most likely to face in real life.\n\n---\n\n## 2. Hands-On: Mapping Carbanak (`G0008`) with MITRE ATT&CK Navigator\n\nIn **Task 5**, we open **MITRE ATT&CK Navigator** and build a layer specifically for **Carbanak (`G0008`)**, a financially motivated threat group notorious for targeting banks.\n\nHonestly, the first time you open ATT&CK Navigator and highlight a real APT group, it feels a bit like staring at a giant detective corkboard covered in red string.\n\n![Mapping APT techniques in MITRE ATT&CK Navigator](https://media.giphy.com/media/l0IylOPCNkiqOgMyA/giphy.gif)\n*Me trying to trace Carbanak's techniques across 14 ATT&CK tactics.*\n\nOnce you filter down to Carbanak's layer and inspect each column, the answers jump right out:\n\n1. **How many Command and Control (C2) techniques does Carbanak use?**  \n   Looking under the *Command and Control* column, Carbanak employs **2** techniques:\n   - `T1219` (Remote Access Software)\n   - `T1102.002` (Web Service: Bidirectional Communication)\n2. **What signed binary did Carbanak use for Defense Evasion?**  \n   Checking *Defense Evasion* → *System Binary Proxy Execution*, they abused **`rundll32`** to proxy execution of malicious payloads through a trusted Windows binary.\n3. **What Initial Access technique is employed by Carbanak?**  \n   Under *Initial Access*, Carbanak uses **`Valid Accounts`**—meaning they don't always smash the window; sometimes they just walk in with stolen credentials.\n\n---\n\n## 3. Building a Threat-Intel-Driven Campaign: APT41 (`G0096`)\n\n**Task 7** steps it up by having us research **APT41 (`G0096`)**—a well-known Chinese state-sponsored group that unusually carries out both espionage *and* financially motivated operations—and map their TTPs onto a **Cyber Kill Chain** interactive board.\n\nHere are the key artifacts I pulled from APT41's MITRE ATT&CK profile:\n- **Web shell used by APT41:** **`ASPXSpy`**\n- **LOLBAS tool used for file transfers:** **`certutil`**\n- **Custom tool used to mine and monitor SMS traffic:** **`MESSAGETAP`**\n\nPause for a second on **`certutil`** (and `rundll32` from earlier). In security, these are called **LOLBAS** (*Living Off The Land Binaries and Scripts*).\n\nThink of LOLBAS like a burglar who doesn't bring a suspicious-looking crowbar down the street—instead, they just grab the homeowner's own ladder from the garage. Because `certutil.exe` is a legitimate Microsoft tool built right into Windows for managing certificates, attackers abuse it to download payloads without dropping extra tools on disk.\n\n![Using built-in Windows tools instead of custom malware](https://media.giphy.com/media/d3mlE7uhX8KFgEmY/giphy.gif)\n*\"Antivirus can't flag my downloader if Microsoft signed it.\"*\n\n### Mapping APT41 to the Kill Chain Static Lab\nNext, I launched the room's interactive Kill Chain board (`View Site`) and mapped APT41's techniques to each stage of the campaign:\n\n| Kill Chain Stage | Mapped APT41 Technique |\n|---|---|\n| **Weaponization** | `PowerShell` |\n| **Delivery** | `Spearphishing Attachment` |\n| **Exploitation** | `Exploit Public-Facing Application` |\n| **Installation** | `Registry Run Keys / Startup Folder` |\n| **Command & Control** | `Web Protocols` |\n| **Actions on Objectives** | `Data Encrypted for Impact` |\n\nOnce every stage lined up cleanly with APT41's actual TTPs, the board popped the final flag: `THM{7HR347_1N73L_******}` *(redacted so you can map it yourself!)*.\n\n---\n\n## Final Thoughts & Room Proof\n\nWhat I liked most about **Red Team Threat Intel** is that it shifts your mindset from *\"let me run Nmap and throw exploits\"* to *\"let me emulate a real threat actor with a clear plan.\"* Even though this room doesn't require firing up a Kali VM, knowing how to pull real TTPs out of MITRE ATT&CK Navigator is a skill you'll use in both Red Team engagements and Purple Team exercises.\n\nHere's the final completion screen after wrapping up all 8 tasks:\n\n\n![Victory celebration](https://media.giphy.com/media/26u4cqiYI30juCOGY/giphy.gif)\n\nNext up in my TryHackMe Red Team & Pentest series: **Host-Server Configuration Reviews** (finding real misconfigurations with CIS Benchmarks). Stay tuned!\n\n---\n\n<!--\nMEDIUM PUBLISHING NOTES (Delete this comment block before publishing):\n- Suggested Tags: Cybersecurity, TryHackMe, Red Teaming, Threat Intelligence, MITRE ATTACK\n- Upload `images/room_completed_threat_intel.png` directly into the Medium editor where referenced.\n- Medium auto-embeds the 3 GIPHY links automatically when pasted on their own line.\n-->"
+    },
+    {
+      "id": "w-host-hardening",
+      "title": "Why \"No CVEs Found\" Does Not Mean You Are Safe — Host & Server Configuration Reviews",
+      "category": "Bug Bounty",
+      "platform": "TryHackMe",
+      "difficulty": "Medium",
+      "date": "2026-12-27",
+      "readTime": "7 min",
+      "tags": [
+        "CIS Benchmarks",
+        "Hardening",
+        "Linux SUID",
+        "Windows UAC",
+        "Auditing"
+      ],
+      "excerpt": "Auditing Linux & Windows servers beyond CVEs using CIS Benchmarks, DISA STIGs, SUID misconfigurations, and UAC policy checks.",
+      "content": "# Why \"No CVEs Found\" Doesn't Mean You're Safe — TryHackMe: Host-Server Configuration Reviews (Writeup)\n\n**Platform:** TryHackMe  \n**Room:** Host-Server Configuration Reviews (`hostserverconfigurationreviews`)  \n**Path:** Jr Penetration Tester  \n**Difficulty / Strength:** Easy–Medium (Privilege Escalation & Hardening Audits)  \n**Topics:** CIS Benchmarks, DISA STIGs, Nessus Compliance Auditing, Linux SUID & `/etc/shadow` Permissions, Windows UAC & Password Policy  \n\n---\n\nHere's a trap almost every beginner (including me) falls into early on: you run a vulnerability scanner against a server, it comes back with zero critical CVEs, and you think, *\"Nice, this box is locked down.\"*\n\nNot even close.\n\nThink of it like buying a brand-new, unbreakable steel front door for your house. A **vulnerability scan** checks if the lock has a known factory defect (a CVE). A **configuration review** checks whether you actually remembered to *turn the lock*—and didn't tape the spare key to the outside of the door.\n\nThat's why the very first real question in **Task 2**—*\"a host that passes a vulnerability scan with no findings is guaranteed to have a secure configuration\"*—is a hard **`Nay`**. A fully patched server can still hand an attacker root or Domain Admin in five minutes if it's misconfigured.\n\n---\n\n## 1. Baselines, Frameworks, and Automated Auditing\n\nWhen you audit a production Linux or Windows server, you don't just eyeball settings from memory. You compare the host against established security baselines:\n- **CIS Benchmarks** (Center for Internet Security) — widely used hardening checklists for Linux, Windows, Docker, cloud, etc.\n- **DISA STIGs** (Security Technical Implementation Guides) — strict U.S. Department of Defense baselines where **`CAT I`** represents the highest severity risk (findings that can directly lead to immediate loss of confidentiality, integrity, or availability).\n\nDoing every single check manually across 200 servers would take forever, which is why pentesters and auditors lean on automated compliance scanners. One of the best-known commercial vulnerability scanners that also audits directly against CIS Benchmarks is Tenable's **`Nessus`**.\n\n---\n\n## 2. How Pentesters Approach a Box (Before Hunting Bugs)\n\nOne detail in **Task 6** that's worth burning into muscle memory is the structured enumeration methodology. Before you go hunting for weird registry keys or SUID binaries, the very first phase is always **`Situational Awareness`**.\n\nIn plain terms: figure out *where* you are first. What OS and kernel version is this? Who am I logged in as? What role does this server play (web server, database, Domain Controller)? Skipping situational awareness is like walking into a dark warehouse and swinging a flashlight randomly instead of flipping on the main lights.\n\nAnd on Linux, one of the classic misconfigurations you'll check right after situational awareness is the **`SUID`** special permission bit. Imagine lending a summer intern the CEO's master keycard just so they can use the coffee machine in the executive lounge. If a binary has the SUID bit set and is owned by `root`, it runs with `root`'s privileges no matter *who* launches it—which is a goldmine for privilege escalation if that binary can be abused.\n\n---\n\n## 3. Hands-On Practical: Auditing Real Host Reports (Task 8)\n\nIn **Task 8**, we open the interactive **Configuration Audit Report** static lab (`View Site`) and inspect compliance results across three servers: `linux-web-01`, `win-dc-01`, and `linux-db-02`.\n\n### Host 1: `linux-web-01` (Yikes.)\nOpening the failing CIS checks on `linux-web-01` immediately revealed three textbook Linux privilege escalation red flags:\n\n1. **Check `7.1.5` (`/etc/shadow` permissions):**  \n   Observed permission value: **`0644`**.  \n   Hold on—`0644` means *every single local user* on the server can read `/etc/shadow`! That's the Linux equivalent of leaving the company's password hash ledger sitting open on the breakroom table for anyone to copy and crack offline with Hashcat.\n\n![Seeing /etc/shadow set to 0644 on a production web server](https://media.giphy.com/media/14ut8PhnIwzros/giphy.gif)\n*Every pentester's face when `/etc/shadow` is world-readable (`0644`).*\n\n2. **Check `7.1.11` (World-writable files):**  \n   The audit flagged **`3`** world-writable files—meaning any low-privileged user can modify them.\n3. **Check `7.1.13` (Unexpected SUID binaries):**  \n   Buried in the custom tools directory was an unexpected SUID binary: **`/opt/admin-tools/logviewer`**. Custom admin scripts or binaries with SUID set are basically an invitation for a local privilege escalation chain.\n\n### Host 2: `win-dc-01` (Active Directory Domain Controller)\nSwitching over to the Windows Domain Controller report turned up two classic Windows hardening failures:\n1. **Check `1.1.4` (Minimum password length):**  \n   Currently configured to just **`8`** characters—way too short for a modern Domain Controller (CIS recommends 14+).\n2. **Check `2.3.17.1` (`FilterAdministratorToken` registry key):**  \n   Current value: **`0x0`** (disabled). Setting this to `0x0` turns off User Account Control (UAC) Admin Approval Mode for the built-in Administrator account, allowing it to run everything elevated without prompting.\n\n### Host 3: `linux-db-02`\nFinally, checking the summary for `linux-db-02` showed a much cleaner picture—it passed **`8`** total checks.\n\n---\n\n## Final Thoughts & Room Proof\n\nIf you're coming from CTF boxes where everything is about finding one flashy exploit, **Host-Server Configuration Reviews** is a great reality check. In real pentests, half your critical findings won't be zero-days—they'll be an overly permissive `/etc/shadow`, a forgotten SUID binary in `/opt/`, or a weak Domain Controller password policy.\n\nHere's the final completion screen after wrapping up all 9 tasks:\n\n\n![Thumbs up for finishing the audit](https://media.giphy.com/media/111ebonMs90YLu/giphy.gif)\n\nNext up in this series: **Intro to Digital Forensics**, where we actually pull real metadata and GPS coordinates out of a kidnapper's ransom note and photo straight from the terminal!\n\n---\n\n<!--\nMEDIUM PUBLISHING NOTES (Delete this comment block before publishing):\n- Suggested Tags: Cybersecurity, TryHackMe, Penetration Testing, Linux Security, CIS Benchmarks\n- Upload `images/room_completed_config_reviews.png` directly into the Medium editor where referenced.\n- Medium auto-embeds the 2 GIPHY links automatically when pasted on their own line.\n-->"
+    },
+    {
+      "id": "w-pyramid-of-pain",
+      "title": "Why Blocking Malware Hashes Barely Slows Attackers Down — Pyramid of Pain",
+      "category": "Threat Intel",
+      "platform": "TryHackMe",
+      "difficulty": "Easy",
+      "date": "2026-12-26",
+      "readTime": "6 min",
+      "tags": [
+        "IoCs",
+        "Pyramid of Pain",
+        "TTPs",
+        "Fuzzy Hashing",
+        "Emotet"
+      ],
+      "excerpt": "Climbing from trivial hash indicators up to TTPs — understanding how defenders raise the cost of attacks and how red teams evade static detections.",
+      "content": "# Why Blocking Malware Hashes Barely Slows Attackers Down — TryHackMe: Pyramid Of Pain (Writeup)\n\n**Platform:** TryHackMe  \n**Room:** Pyramid Of Pain (`pyramidofpainax`)  \n**Track:** Threat Intelligence / Red & Blue Team Fundamentals  \n**Difficulty / Strength:** Easy (Core Detection & Evasion Mindset)  \n**Topics:** Indicators of Compromise (IoCs), Punycode Attacks, Emotet Analysis, Fuzzy Hashing (CTPH), MITRE ATT&CK TTPs, Cobalt Strike  \n\n---\n\nIf you've ever wondered why security teams don't just \"block the bad file hash and call it a day,\" **David Bianco's Pyramid of Pain** is the clearest answer you'll ever read.\n\nThe \"pain\" in the Pyramid of Pain isn't about how hard it is for *you*—it's about how much pain you cause the **attacker** when you successfully detect and block that indicator.\n\nThink of trying to keep a repeat shoplifter out of a mall:\n- If you ban the exact blue jacket they wore today (**Hash Value**), they just walk outside, flip the jacket inside-out, and walk right back in. Zero pain.\n- If you ban the exact *method* they use to disable security tags (**TTPs**), they have to go back to the drawing board and invent a whole new way to steal. Maximum pain.\n\nHere's my breakdown of every level in TryHackMe's **Pyramid Of Pain** room and the real-world malware reports we analyzed along the way.\n\n---\n\n## Level 1: Hash Values (`Trivial`)\nIn **Task 2**, we inspect a VirusTotal/sandbox report for a malicious Excel sample named **`Sales_Receipt 5606.xls`**.\n\nHash values (MD5, SHA-1, SHA-256) are great for confirming *\"yes, this exact file was here,\"* but as a defense they're **Trivial** for an attacker to beat. Append a single space or flip one meaningless byte inside the binary, and the entire hash changes completely.\n\n![Thinking about how easy it is to change one byte to bypass a hash](https://media.giphy.com/media/a5viI92PAF89q/giphy.gif)\n*Defenders blocking MD5 hashes while the attacker adds a single blank space at the end of the file.*\n\n---\n\n## Level 2 & 3: IP Addresses (`Easy`) & Domain Names (`Simple`)\nMoving up one rung, **Task 3** shows a sandbox process tree where malicious process PID `1632` beacons out to IP **`50.87.136.52`** and domain **`craftingalegacy.com`**.\n\nSpinning up a fresh cloud VPS or proxy IP takes an attacker two minutes (**Easy**). Registering and warming up a new **Domain Name** takes a tiny bit more effort (**Simple**), though attackers still get clever with things like:\n- **Punycode attacks** — registering lookalike domains using Unicode characters that visually mimic a trusted brand (e.g., swapping a Latin letter for a nearly identical Cyrillic character).\n- **URL shorteners** — hiding the real destination (for example, checking the room's sample link `https://tinyurl.com/bw7t8p4u` resolves cleanly to `https://tryhackme.com/`).\n\n---\n\n## Level 4: Host & Network Artifacts (`Annoying`)\nNow things actually start getting **Annoying** for the adversary because they have to recompile code, rename dropped binaries, or change how their traffic looks on the wire.\n\n- **Host Artifacts (Task 5):** Reviewing the `app.any.run` malware analysis report showed `regidle.exe` firing a POST request to **`96.126.101.6`** on port `8080`, dropping the malicious executable **`G_jugk.exe`**, with **`9`** security vendors flagging the host as malicious on VirusTotal.\n- **Network Artifacts (Task 6):** Looking at a PCAP of **Emotet** C2 traffic, the giveaway network indicator was its distinctive **`User-Agent`** string—showing up across **`6`** HTTP POST requests in the packet capture.\n\n---\n\n## Level 5: Tools (`Challenging`)\nTake away an attacker's favorite software tool, and now you're causing real friction (**Challenging**). Even if they tweak a few bytes to dodge a basic SHA-256 check, defenders can use **Fuzzy hashing**—also known by its full name, **Context Triggered Piecewise Hashes (CTPH)** (like `ssdeep`)—to measure *similarity* between files rather than demanding an exact byte-for-byte match.\n\nThink of it like a teacher catching a plagiarized essay even after a student swapped out five words with a thesaurus. Regular hashing only catches an exact photocopy; fuzzy hashing catches the rewrite.\n\n---\n\n## Level 6: TTPs (`Tough`)\nAt the very peak of the pyramid sit **TTPs (Tactics, Techniques, and Procedures)**—the adversary's actual *behavior* from initial access to exfiltration.\n\nIn **Task 8**, we cross-referenced **MITRE ATT&CK Enterprise** (counting **`10`** top-level techniques under *Exfiltration*) and looked at the **Chimera** threat group, which relies on the commercial adversary-simulation framework **`Cobalt Strike`** for C2 beacons and data exfiltration.\n\nIf a defender detects the *behavior* itself—like suspicious process injection or abnormal outbound beaconing patterns—the attacker can't just swap an IP or recompile a binary. They have to redesign their entire playbook.\n\n---\n\n## Practical Challenge & Room Proof (Task 9)\n\nTo wrap up the room, **Task 9** launches an interactive **Pyramid of Pain** Static Site (`View Site`) where you classify real-world indicators onto the correct tier of the pyramid. Clearing every tier unlocks the final flag: `THM{PYRAMIDS_******}` *(redacted so you can try the sorting challenge yourself!)*.\n\nHere's the final completion screen after finishing all 10 tasks:\n\n\n![Happy celebration dance](https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif)\n\nWhether you're on the Red Team trying to stay stealthy or on the Blue Team writing detections, the Pyramid of Pain is one of those mental frameworks you'll come back to constantly. That wraps up this 5-part TryHackMe writeup series—thanks for reading!\n\n---\n\n<!--\nMEDIUM PUBLISHING NOTES (Delete this comment block before publishing):\n- Suggested Tags: Cybersecurity, TryHackMe, Threat Intelligence, Blue Team, Red Teaming\n- Upload `images/room_completed_pyramid_of_pain.png` directly into the Medium editor where referenced.\n- Medium auto-embeds the 2 GIPHY links automatically when pasted on their own line.\n-->"
+    }
+  ],
+  "projects": [
+    {
+      "id": "p-nextrace",
+      "title": "NEXTRACE",
+      "category": "DFIR & OSINT",
+      "status": "Active",
+      "description": "Next-generation digital investigation & tracing toolkit engineered for rapid artifact correlation, reconnaissance, and structured case reporting.",
+      "tags": [
+        "Python",
+        "OSINT",
+        "Forensics",
+        "Automation"
+      ],
+      "githubUrl": "https://github.com/yut3ev/NEXTRACE",
+      "liveUrl": "",
+      "image": ""
+    },
+    {
+      "id": "p-tiv3-platform",
+      "title": "TIV3 — Fighting Spirit Security Hub",
+      "category": "Web & CMS",
+      "status": "Live",
+      "description": "Personal Hajime no Ippo-inspired cybersecurity portfolio and writeup platform with a built-in GitHub-backed Admin CMS for publishing writeups, projects, and certs.",
+      "tags": [
+        "HTML/CSS",
+        "Vanilla JS",
+        "GitHub API",
+        "Markdown"
+      ],
+      "githubUrl": "https://github.com/tiv3/tiv3.github.io",
+      "liveUrl": "https://tiv3.github.io/",
+      "image": ""
+    },
+    {
+      "id": "p-yut0",
+      "title": "YUT0 Security Suite",
+      "category": "Offensive Tools",
+      "status": "Public",
+      "description": "Modular offensive security & recon workspace built to streamline enumeration workflows, payload management, and vulnerability triage.",
+      "tags": [
+        "Security",
+        "Recon",
+        "Automation",
+        "CLI"
+      ],
+      "githubUrl": "https://github.com/yut3ev/yut0",
+      "liveUrl": "",
+      "image": ""
+    }
+  ],
+  "certificates": [
+    {
+      "id": "c-dfir",
+      "title": "Digital Forensics & Incident Response Track",
+      "issuer": "TryHackMe",
+      "date": "2026",
+      "rank": "CHAMPIONSHIP BELT // DFIR",
+      "credentialId": "THM-DFIR-TIV3",
+      "verifyUrl": "https://tryhackme.com/"
+    },
+    {
+      "id": "c-redteam",
+      "title": "Red Teaming & Adversary Emulation Path",
+      "issuer": "TryHackMe",
+      "date": "2026",
+      "rank": "FEATHERWEIGHT TITLE // RED TEAM",
+      "credentialId": "THM-RT-TIV3",
+      "verifyUrl": "https://tryhackme.com/"
+    },
+    {
+      "id": "c-bugbounty",
+      "title": "Web Application Penetration Testing & Bug Hunting",
+      "issuer": "Independent / PortSwigger Labs",
+      "date": "2026",
+      "rank": "CONTENDER // BUG BOUNTY",
+      "credentialId": "TIV3-WEB-SEC",
+      "verifyUrl": "https://portswigger.net/web-security"
+    }
+  ],
+  "socials": [
+    {
+      "id": "s-gh",
+      "platform": "GitHub",
+      "label": "GitHub",
+      "handle": "@yut3ev",
+      "url": "https://github.com/yut3ev",
+      "icon": "GH"
+    },
+    {
+      "id": "s-li",
+      "platform": "LinkedIn",
+      "label": "LinkedIn",
+      "handle": "Muhamed Ashraf",
+      "url": "https://linkedin.com/",
+      "icon": "IN"
+    },
+    {
+      "id": "s-thm",
+      "platform": "TryHackMe",
+      "label": "TryHackMe",
+      "handle": "TIV3",
+      "url": "https://tryhackme.com/",
+      "icon": "THM"
+    },
+    {
+      "id": "s-h1",
+      "platform": "HackerOne",
+      "label": "HackerOne",
+      "handle": "tiv3",
+      "url": "https://hackerone.com/",
+      "icon": "H1"
+    },
+    {
+      "id": "s-x",
+      "platform": "X",
+      "label": "X / Twitter",
+      "handle": "@tiv3_sec",
+      "url": "https://x.com/",
+      "icon": "X"
+    },
+    {
+      "id": "s-mail",
+      "platform": "Email",
+      "label": "Direct Email",
+      "handle": "contact@tiv3.sec",
+      "url": "mailto:contact@tiv3.sec",
+      "icon": "@"
+    }
+  ]
+}
