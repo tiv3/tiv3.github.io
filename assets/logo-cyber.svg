@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 56" fill="none">
+  <!-- DESIGN 3: MINIMALIST TACTICAL CYBER RESEARCHER MARK -->
+  <g transform="translate(4, 8)">
+    <!-- Precision Brackets & Slash -->
+    <path d="M10 2 H2 V38 H10" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+    <path d="M36 2 H44 V38 H36" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+    <path d="M14 13 H32 V17.5 H25.2 V31 H20.8 V17.5 H14 Z" fill="currentColor"/>
+    <line x1="29" y1="31" x2="36" y2="11" stroke="#DC2626" stroke-width="2.6"/>
+  </g>
+  <g transform="translate(58, 9)">
+    <text x="0" y="25" fill="currentColor" font-family="'JetBrains Mono', monospace" font-weight="800" font-size="25" letter-spacing="4">TIV<tspan fill="#DC2626">3</tspan></text>
+    <text x="0" y="39" fill="currentColor" fill-opacity="0.58" font-family="'JetBrains Mono', monospace" font-weight="600" font-size="8.5" letter-spacing="2">CYBER · DFIR · HUNT</text>
+  </g>
+</svg>
