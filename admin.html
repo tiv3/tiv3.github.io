@@ -4,28 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TIV3 — Corner Admin Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Hepta+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cairo:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/manga-theme.css" />
   <link rel="stylesheet" href="./css/admin.css" />
 </head>
 <body>
-  <header class="navbar">
-    <div class="container navbar-inner" style="max-width:100%;padding:0 24px;">
-      <a href="./index.html" class="brand-logo">
-        <img src="./assets/ippo-avatar.jpg" alt="TIV3" class="brand-avatar-mini" />
-        <span class="brand-wordmark">
-          <span class="brand-code">TIV3 ADMIN</span>
-          <span class="brand-sub">CORNER CONTROL ROOM</span>
-        </span>
+  <header class="topbar">
+    <div class="wrap topbar-inner" style="max-width:100%;padding:0 24px;">
+      <a href="./index.html" class="brand-link">
+        <img src="./assets/tiv3-logo.svg" alt="TIV3 Logo" class="brand-logo-svg" />
       </a>
 
-      <div class="nav-actions" style="flex-wrap:wrap;">
+      <div class="topbar-actions" style="flex-wrap:wrap;">
         <span id="draftStatusPill" class="status-pill">SYNCED</span>
         <a href="./index.html" class="btn btn-sm btn-outline">← View Site</a>
         <button id="saveLocalBtn" class="btn btn-sm btn-outline">Save Draft</button>
-        <button id="publishGitHubBtn" class="btn btn-sm btn-crimson">🚀 Publish Live</button>
+        <button id="publishGitHubBtn" class="btn btn-sm btn-crimson">Publish Live</button>
       </div>
     </div>
   </header>
@@ -41,20 +38,24 @@
         <span>02. Writeups</span>
         <span class="tab-count" id="countWriteups">0</span>
       </button>
+      <button class="admin-tab-btn" data-tab="hof">
+        <span>03. Hall of Fame</span>
+        <span class="tab-count" id="countHof">0</span>
+      </button>
       <button class="admin-tab-btn" data-tab="projects">
-        <span>03. Projects</span>
+        <span>04. Projects</span>
         <span class="tab-count" id="countProjects">0</span>
       </button>
       <button class="admin-tab-btn" data-tab="certificates">
-        <span>04. Certificates</span>
+        <span>05. Certificates</span>
         <span class="tab-count" id="countCerts">0</span>
       </button>
       <button class="admin-tab-btn" data-tab="socials">
-        <span>05. Social Links</span>
+        <span>06. Social Links</span>
         <span class="tab-count" id="countSocials">0</span>
       </button>
       <button class="admin-tab-btn" data-tab="github">
-        <span>06. GitHub Sync</span>
+        <span>07. GitHub Sync</span>
       </button>
     </aside>
 
@@ -110,8 +111,8 @@
               <input id="pQuote" class="form-control" type="text" />
             </div>
             <div class="form-group">
-              <label>Hero Image URL or Path</label>
-              <input id="pHeroImage" class="form-control" type="text" />
+              <label>Direct Contact Email</label>
+              <input id="pContactEmail" class="form-control" type="email" placeholder="contact@tiv3.sec" />
             </div>
             <div class="form-group">
               <label>Footer Text</label>
@@ -240,6 +241,62 @@
         <div class="admin-card">
           <h3>Published Writeups</h3>
           <div id="writeupsAdminList" class="item-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2B: HALL OF FAME / BUG DISCLOSURES -->
+      <section id="tab-hof" class="admin-section">
+        <div class="admin-header-bar">
+          <div>
+            <span class="round-label">SECTION 03</span>
+            <h2 class="section-title" style="font-size:2rem;">BUG BOUNTY HALL OF FAME</h2>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3 id="hofFormHeading">Add / Edit Bug Disclosure</h3>
+          <input type="hidden" id="hId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Program / Company *</label>
+              <input id="hProgram" class="form-control" type="text" placeholder="e.g. FinTech Program / Google VRP" />
+            </div>
+            <div class="form-group">
+              <label>Severity</label>
+              <select id="hSeverity" class="form-control">
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <div class="form-group full">
+              <label>Vulnerability Title / Finding *</label>
+              <input id="hVuln" class="form-control" type="text" placeholder="e.g. IDOR Leading to Account Data Exposure" />
+            </div>
+            <div class="form-group">
+              <label>Platform</label>
+              <input id="hPlatform" class="form-control" type="text" placeholder="HackerOne / Bugcrowd / Private" />
+            </div>
+            <div class="form-group">
+              <label>Date (YYYY-MM)</label>
+              <input id="hDate" class="form-control" type="text" placeholder="2026-12" />
+            </div>
+            <div class="form-group full">
+              <label>Status</label>
+              <input id="hStatus" class="form-control" type="text" placeholder="Resolved & Acknowledged / Hall of Fame Listed" />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <button id="saveHofBtn" class="btn btn-crimson">Save Disclosure</button>
+            <button id="cancelHofBtn" class="btn btn-outline">Reset Form</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>Hall of Fame Entries</h3>
+          <div id="hofAdminList" class="item-list"></div>
         </div>
       </section>
 
