@@ -34,7 +34,16 @@
         "value": "K.O. READY"
       }
     ],
-    "contactEmail": "contact@tiv3.sec"
+    "contactEmail": "contact@tiv3.sec",
+    "defaultDesign": "arena",
+    "cvUrl": "./cv.html",
+    "bioAr": "مهندس أمن سيبراني، صائد ثغرات (Bug Hunter)، ومحقق جنائي رقمي (DFIR). بروح قتالية وانضباط إيبو ماكونوتشي في الحلبة، أصطاد الثغرات الأمنية، أحلل البرمجيات الخبيثة، وأتتبع الأدلة الرقمية حتى آخر بايت.",
+    "quoteAr": "«ما معنى أن تكون قوياً؟» — الانضباط في كل فحص، الدقة في كل تحقيق رقمي، وعدم الاستسلام أبداً داخل الحلبة.",
+    "rolesAr": [
+      "مهندس أمن سيبراني",
+      "صائد ثغرات (Bug Hunter)",
+      "محقق جنائي رقمي (DFIR)"
+    ]
   },
   "fighterProfile": {
     "weightClass": "Featherweight // Offensive & DFIR",
@@ -385,6 +394,118 @@
         "Maltego",
         "Git / Linux"
       ]
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-1",
+      "title": "Web & API Penetration Testing",
+      "titleAr": "اختبار اختراق الويب والـ APIs",
+      "desc": "Deep manual security testing targeting OWASP Top 10, IDOR, broken access control, authentication flaws, and complex business-logic vulnerabilities.",
+      "descAr": "فحص أمني يدوي عميق يستهدف ثغرات OWASP Top 10 و IDOR وصلاحيات الوصول وثغرات منطق الأعمال المعقدة.",
+      "tag": "OFFENSIVE"
+    },
+    {
+      "id": "srv-2",
+      "title": "Digital Forensics & Incident Response",
+      "titleAr": "التحقيق الجنائي الرقمي والاستجابة للحوادث",
+      "desc": "Artifact extraction, PDF/EXIF metadata forensics, disk & memory triage, chain-of-custody documentation, and root-cause timeline reconstruction.",
+      "descAr": "استخراج الأدلة الرقمية وتحليل البيانات الوصفية والذاكرة والأقراص وتوثيق سلسلة الحفظ وإعادة بناء الخط الزمني للحادث.",
+      "tag": "DFIR"
+    },
+    {
+      "id": "srv-3",
+      "title": "Host & Server Hardening Audits",
+      "titleAr": "مراجعة وتحصين السيرفرات والأنظمة",
+      "desc": "Configuration compliance reviews mapped to CIS Benchmarks & DISA STIGs across Linux & Windows servers to close misconfigurations before attackers exploit them.",
+      "descAr": "مراجعة إعدادات السيرفرات وفق معايير CIS Benchmarks و DISA STIGs على لينكس وويندوز لإغلاق الثغرات التكوينية.",
+      "tag": "HARDENING"
+    },
+    {
+      "id": "srv-4",
+      "title": "OSINT & Adversary Emulation",
+      "titleAr": "الاستخبارات المفتوحة ومحاكاة الخصوم",
+      "desc": "Threat intelligence mapping with MITRE ATT&CK, external attack-surface discovery, and custom Python/PowerShell automation pipelines.",
+      "descAr": "تحليل التهديدات عبر MITRE ATT&CK واكتشاف سطح الهجوم الخارجي وبناء أدوات أتمتة مخصصة بـ Python و PowerShell.",
+      "tag": "CTI / OSINT"
+    }
+  ],
+  "platformStats": {
+    "tryhackme": {
+      "username": "TIV3",
+      "userId": "",
+      "rank": "Top 5%",
+      "roomsCompleted": "45+",
+      "streak": "Active",
+      "profileUrl": "https://tryhackme.com/"
+    },
+    "hackthebox": {
+      "username": "TIV3",
+      "rank": "Hacker",
+      "machinesOwned": "15+",
+      "profileUrl": "https://app.hackthebox.com/"
+    },
+    "bugbounty": {
+      "platforms": "HackerOne · Bugcrowd · Private",
+      "validReports": "12+",
+      "highestSeverity": "High / Critical",
+      "profileUrl": "https://hackerone.com/"
+    },
+    "github": {
+      "username": "yut3ev",
+      "org": "tiv3",
+      "publicRepos": "15+",
+      "profileUrl": "https://github.com/yut3ev"
+    }
+  },
+  "badges": [
+    {
+      "id": "b-1",
+      "title": "DFIR Specialist",
+      "issuer": "TryHackMe",
+      "code": "DFIR",
+      "tier": "Gold",
+      "desc": "Digital Forensics, Metadata & Artifact Analysis"
+    },
+    {
+      "id": "b-2",
+      "title": "Red Team Intel",
+      "issuer": "MITRE ATT&CK",
+      "code": "CTI",
+      "tier": "Crimson",
+      "desc": "Adversary Emulation & Kill Chain Mapping"
+    },
+    {
+      "id": "b-3",
+      "title": "Win32 Internals",
+      "issuer": "Malware Labs",
+      "code": "WIN32",
+      "tier": "Cobalt",
+      "desc": "User/Kernel Mode, DLLs & API Analysis"
+    },
+    {
+      "id": "b-4",
+      "title": "OSINT Hunter",
+      "issuer": "Investigations",
+      "code": "OSINT",
+      "tier": "Gold",
+      "desc": "Geolocation, IMINT & Digital Footprint Tracing"
+    },
+    {
+      "id": "b-5",
+      "title": "Bug Hunter",
+      "issuer": "Hall of Fame",
+      "code": "BOUNTY",
+      "tier": "Crimson",
+      "desc": "Responsible Web & API Vulnerability Disclosure"
+    },
+    {
+      "id": "b-6",
+      "title": "Hardening Auditor",
+      "issuer": "CIS / STIG",
+      "code": "AUDIT",
+      "tier": "Cobalt",
+      "desc": "Linux & Windows Server Security Baselines"
     }
   ]
 }
