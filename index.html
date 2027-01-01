@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIV3 — Muhamed Ashraf | Cybersecurity, Bug Hunting & DFIR</title>
+  <meta name="description" content="TIV3 — Personal Cybersecurity, Bug Bounty & Digital Forensics portfolio and writeup hub of Muhamed Ashraf. Inspired by Hajime no Ippo Fighting Spirit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@500;700;800&family=JetBrains+Mono:wght@400;700;800&family=Oswald:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/manga-theme.css" />
+</head>
+<body>
+  <!-- Local Draft Preview Banner (only visible when Admin has unpublished local changes) -->
+  <div id="draftBanner" class="draft-banner">
+    <span>⚡ LOCAL ADMIN DRAFT PREVIEW ACTIVE — Changes are stored in your browser.</span>
+    <a href="./admin.html" class="btn btn-sm btn-cream">Publish in Admin</a>
+    <button id="clearDraftBtn" class="btn btn-sm btn-outline" style="color:#0a0b0e;border-color:#0a0b0e;">Discard Draft</button>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand-logo">
+        <span class="brand-stamp" id="navBrand">TIV3</span>
+        <span class="brand-sub">
+          <span class="brand-jp" id="navJpTag">はじめの一歩 // CYBER RING</span>
+          <span class="brand-name-small" id="navFighterName">MUHAMED ASHRAF</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#profile" class="nav-link">01. Profile</a>
+        <a href="#writeups" class="nav-link">02. Writeups</a>
+        <a href="#projects" class="nav-link">03. Projects</a>
+        <a href="#certificates" class="nav-link">04. Belts</a>
+        <a href="#socials" class="nav-link">05. Corner</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="./admin.html" class="btn btn-sm btn-gold" title="Open TIV3 Admin Dashboard">⚙ Admin Panel</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION — FIGHT POSTER -->
+  <main id="top">
+    <section class="hero">
+      <div class="hero-speedlines"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="round-badge">
+            <span class="dot"></span>
+            <span id="heroRoundBadge">ROUND 01 // ACTIVE IN THE RING</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span id="heroHeadline">MUHAMED ASHRAF</span>
+            <br />
+            <span class="accent-gold" id="heroSubHighlight" style="font-size:0.52em;letter-spacing:3px;display:inline-block;margin-top:6px;">FIGHTING SPIRIT IN CYBERSECURITY</span>
+          </h1>
+
+          <div class="hero-roles" id="heroRoles"></div>
+
+          <p class="hero-bio" id="heroBio"></p>
+
+          <div class="hero-quote" id="heroQuote"></div>
+
+          <div class="hero-cta">
+            <a href="#writeups" class="btn btn-primary">Read Fight Logs (Writeups)</a>
+            <a href="#projects" class="btn btn-cream">Explore Arsenal</a>
+            <a href="./admin.html#writeups" class="btn btn-outline">+ Upload Writeup</a>
+          </div>
+
+          <div class="record-strip" id="heroStats"></div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="manga-frame">
+            <div class="manga-frame-header">
+              <span>FIGHTER NO. 01 // TIV3</span>
+              <span>PEEK-A-BOO STANCE</span>
+            </div>
+            <div class="manga-frame-img-wrap">
+              <img id="heroImage" src="./assets/ippo-hero.jpg" alt="Ippo Makunouchi inspired Fighting Spirit artwork for TIV3" />
+              <div class="manga-jp-vertical">はじめの一歩</div>
+              <div class="manga-stamp-ko">K.O. // SEC</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUND 01: TALE OF THE TAPE (ABOUT & SKILLS) -->
+    <section id="profile" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="round-tag">ROUND 01 // FIGHTER DOSSIER</span>
+            <h2 class="section-title">TALE OF THE TAPE</h2>
+            <p class="section-subtitle">Discipline, precision, and relentless curiosity — breaking down systems, hunting bugs, and reconstructing digital evidence.</p>
+          </div>
+        </div>
+
+        <div class="tape-grid">
+          <div class="manga-card crimson-shadow">
+            <div class="card-kicker">
+              <span>OFFICIAL FIGHTER STATS</span>
+              <span>鴨川ジム // TIV3</span>
+            </div>
+            <table class="tape-table" id="tapeTable"></table>
+          </div>
+
+          <div class="manga-card">
+            <div class="card-kicker">
+              <span>COMBAT ATTRIBUTES &amp; SKILLS</span>
+              <span>POWER METER</span>
+            </div>
+            <div id="skillsContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUND 02: WRITEUPS (FIGHT LOGS) -->
+    <section id="writeups" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="round-tag">ROUND 02 // TECHNICAL FIGHT LOGS</span>
+            <h2 class="section-title">WRITEUPS &amp; CASE FILES</h2>
+            <p class="section-subtitle">Deep-dive walkthroughs across Digital Forensics, Bug Hunting, Red Teaming, Windows Internals, and Threat Intelligence.</p>
+          </div>
+          <a href="./admin.html#writeups" class="btn btn-sm btn-primary">+ Add / Upload Writeup</a>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-pills" id="writeupFilters"></div>
+          <input type="search" id="writeupSearch" class="search-input" placeholder="Search writeups, tags, rooms..." />
+        </div>
+
+        <div class="cards-grid" id="writeupsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ROUND 03: PROJECTS (ARSENAL) -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="round-tag">ROUND 03 // HEAVY BAG ARSENAL</span>
+            <h2 class="section-title">SECURITY PROJECTS</h2>
+            <p class="section-subtitle">Custom tools, forensic utilities, recon automation, and platforms forged in the TIV3 lab.</p>
+          </div>
+          <a href="./admin.html#projects" class="btn btn-sm btn-gold">+ Add Project</a>
+        </div>
+
+        <div class="cards-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ROUND 04: CERTIFICATES (CHAMPIONSHIP BELTS) -->
+    <section id="certificates" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="round-tag">ROUND 04 // TITLE DEFENSES</span>
+            <h2 class="section-title">CHAMPIONSHIP BELTS &amp; CERTS</h2>
+            <p class="section-subtitle">Verified tracks, certifications, and milestones earned inside the cybersecurity ring.</p>
+          </div>
+          <a href="./admin.html#certificates" class="btn btn-sm btn-outline">+ Add Certificate</a>
+        </div>
+
+        <div class="certs-grid" id="certsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ROUND 05: SOCIALS & CONTACT -->
+    <section id="socials" class="section" style="border-bottom:none;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="round-tag">ROUND 05 // STEP INTO THE CORNER</span>
+            <h2 class="section-title">SOCIALS &amp; DIRECT SIGNAL</h2>
+            <p class="section-subtitle">Connect for bug bounty collaborations, digital forensics investigations, security engineering roles, or technical discussions.</p>
+          </div>
+          <a href="./admin.html#socials" class="btn btn-sm btn-outline">Edit Socials</a>
+        </div>
+
+        <div class="socials-grid" id="socialsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footerText">TIV3 // MUHAMED ASHRAF — BUILT WITH FIGHTING SPIRIT</span>
+      <span>
+        <a href="./admin.html" style="color:var(--belt-gold);text-decoration:underline;">Corner Admin Dashboard</a>
+        &nbsp;•&nbsp;
+        <a href="#top" style="color:var(--paper-cream);">Back to Bell ↑</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- WRITEUP READER MODAL -->
+  <div id="writeupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <div id="modalBadges" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;"></div>
+          <h3 id="modalTitle" style="font-family:var(--font-heading);font-size:1.25rem;line-height:1.2;"></h3>
+        </div>
+        <button id="closeModalBtn" class="btn btn-sm btn-primary">CLOSE ✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalContent" class="md-content"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
