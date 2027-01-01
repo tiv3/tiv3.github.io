@@ -2,6 +2,23 @@
    TIV3 — CORNER ADMIN DASHBOARD (REFINED KAMOGAWA EDITORIAL)
    ========================================================================== */
 
+:root {
+  --bg-canvas: var(--bg);
+  --bg-surface: var(--surface);
+  --bg-surface-hover: var(--surface-hover);
+  --bg-elevated: var(--surface);
+  --border-subtle: var(--border);
+  --border-strong: var(--border-strong);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-dim);
+  --text-muted: var(--ink-faint);
+  --crimson: var(--accent);
+  --crimson-bright: var(--accent);
+  --gold-soft: rgba(245, 183, 0, 0.14);
+  --emerald: #10b981;
+  --font-serif: var(--font-display);
+}
+
 .admin-shell {
   display: grid;
   grid-template-columns: 256px 1fr;
