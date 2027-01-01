@@ -1,33 +1,31 @@
 /* ==========================================================================
-   TIV3 — CORNER ADMIN DASHBOARD STYLES
+   TIV3 — CORNER ADMIN DASHBOARD (REFINED KAMOGAWA EDITORIAL)
    ========================================================================== */
 
 .admin-shell {
   display: grid;
-  grid-template-columns: 260px 1fr;
-  min-height: calc(100vh - 74px);
-  position: relative;
-  z-index: 2;
+  grid-template-columns: 256px 1fr;
+  min-height: calc(100vh - 66px);
 }
 
 .admin-sidebar {
-  background: var(--ring-dark);
-  border-right: 3px solid var(--border-ink);
-  padding: 22px 16px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  padding: 22px 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .admin-sidebar-title {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--belt-gold);
-  letter-spacing: 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  padding: 0 10px 10px;
-  border-bottom: 1px dashed var(--border-ink);
+  padding: 0 12px 12px;
+  border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 6px;
 }
 
@@ -38,42 +36,38 @@
   width: 100%;
   text-align: left;
   background: transparent;
-  color: var(--paper-muted);
-  border: 2px solid transparent;
-  padding: 11px 14px;
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
   font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
   cursor: pointer;
   transition: all 0.15s ease;
 }
 
 .admin-tab-btn:hover {
-  background: var(--panel-bg);
-  color: var(--paper-cream);
-  border-color: var(--border-ink);
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
 }
 
 .admin-tab-btn.active {
   background: var(--crimson);
-  color: var(--paper-cream);
-  border-color: var(--paper-cream);
-  box-shadow: 4px 4px 0 var(--paper-cream);
+  color: #ffffff;
+  border-color: var(--crimson-bright);
 }
 
 .tab-count {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  background: rgba(0, 0, 0, 0.35);
+  font-size: 0.7rem;
+  background: rgba(0, 0, 0, 0.25);
   padding: 2px 7px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
 }
 
 .admin-main {
-  padding: 28px 34px 60px;
-  max-width: 1100px;
+  padding: 28px 34px 64px;
+  max-width: 1060px;
   width: 100%;
 }
 
@@ -93,22 +87,22 @@
   gap: 14px;
   margin-bottom: 24px;
   padding-bottom: 16px;
-  border-bottom: 2px solid var(--border-ink);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .admin-card {
-  background: var(--panel-bg);
-  border: 2px solid var(--border-ink);
-  padding: 22px;
-  margin-bottom: 22px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 22px 24px;
+  margin-bottom: 20px;
 }
 
 .admin-card h3 {
-  font-family: var(--font-heading);
-  font-size: 1.15rem;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  color: var(--belt-gold);
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--gold);
   margin-bottom: 16px;
 }
 
@@ -130,60 +124,64 @@
 
 .form-group label {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
+  font-size: 0.7rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--paper-muted);
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
 }
 
 .form-control {
-  background: var(--ink-black);
-  border: 2px solid var(--border-ink);
-  color: var(--paper-cream);
-  padding: 10px 12px;
-  font-size: 0.92rem;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  color: var(--text-primary);
+  padding: 10px 13px;
+  font-size: 0.9rem;
   width: 100%;
+  transition: border-color 0.15s ease;
 }
 
 .form-control:focus {
   outline: none;
-  border-color: var(--belt-gold);
+  border-color: var(--gold);
 }
 
 textarea.form-control {
   min-height: 110px;
   resize: vertical;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 textarea.md-editor {
   min-height: 260px;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
 }
 
 .upload-dropzone {
-  border: 2px dashed var(--belt-gold);
-  background: rgba(242, 183, 5, 0.05);
-  padding: 16px;
+  border: 1.5px dashed rgba(224, 164, 59, 0.45);
+  border-radius: 12px;
+  background: var(--gold-soft);
+  padding: 15px 18px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .item-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .item-row {
-  background: var(--ring-dark);
-  border: 2px solid var(--border-ink);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
   padding: 14px 16px;
   display: flex;
   flex-wrap: wrap;
@@ -193,7 +191,7 @@ textarea.md-editor {
 }
 
 .item-row:hover {
-  border-color: var(--paper-muted);
+  border-color: var(--border-strong);
 }
 
 .item-row-info {
@@ -205,15 +203,16 @@ textarea.md-editor {
 }
 
 .item-row-title {
-  font-family: var(--font-heading);
-  font-size: 1.05rem;
-  color: var(--paper-cream);
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .item-row-sub {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--text-dim);
+  font-size: 0.72rem;
+  color: var(--text-muted);
 }
 
 .item-row-actions {
@@ -224,12 +223,12 @@ textarea.md-editor {
 .btn-danger {
   background: transparent;
   color: #f87171;
-  border-color: #7f1d1d;
+  border-color: rgba(248, 113, 113, 0.35);
 }
 
 .btn-danger:hover {
-  background: #7f1d1d;
-  color: #fff;
+  background: rgba(185, 28, 28, 0.22);
+  color: #fecaca;
   border-color: #f87171;
 }
 
@@ -238,14 +237,14 @@ textarea.md-editor {
   bottom: 24px;
   right: 24px;
   z-index: 500;
-  background: var(--paper-cream);
-  color: var(--ink-black);
-  border: 3px solid var(--ink-black);
-  box-shadow: 6px 6px 0 var(--crimson);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   padding: 12px 18px;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-size: 0.8rem;
   transform: translateY(120px);
   opacity: 0;
   transition: all 0.25s ease;
@@ -258,9 +257,9 @@ textarea.md-editor {
 }
 
 .toast.error {
-  background: var(--crimson);
-  color: var(--paper-cream);
-  box-shadow: 6px 6px 0 #000;
+  border-color: #ef4444;
+  background: #2c1213;
+  color: #fecaca;
 }
 
 .skill-editor-row {
@@ -271,8 +270,9 @@ textarea.md-editor {
 }
 
 .preview-box {
-  background: var(--ink-black);
-  border: 2px solid var(--border-ink);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
   padding: 20px;
   max-height: 420px;
   overflow-y: auto;
@@ -281,11 +281,12 @@ textarea.md-editor {
 
 .status-pill {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 800;
-  padding: 5px 10px;
-  border: 1.5px solid var(--belt-gold);
-  color: var(--belt-gold);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
 }
 
 @media (max-width: 860px) {
@@ -294,7 +295,7 @@ textarea.md-editor {
   }
   .admin-sidebar {
     border-right: none;
-    border-bottom: 3px solid var(--border-ink);
+    border-bottom: 1px solid var(--border-subtle);
     flex-direction: row;
     flex-wrap: wrap;
   }
