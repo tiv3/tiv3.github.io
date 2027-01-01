@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 72" fill="none">
+  <defs>
+    <linearGradient id="tiv3Blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E40AF"/>
+    </linearGradient>
+    <linearGradient id="tiv3Red" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E11D2E"/>
+      <stop offset="100%" stop-color="#F5B700"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hexagonal Championship Emblem -->
+  <g transform="translate(6, 6)">
+    <polygon points="30,2 56,16 56,44 30,58 4,44 4,16" fill="#0D1526" stroke="#2563EB" stroke-width="2.5"/>
+    <polygon points="30,7 51,19 51,41 30,53 9,41 9,19" fill="none" stroke="#F5B700" stroke-width="1" stroke-opacity="0.55"/>
+    <!-- Dempsey Roll Infinity / Ring Slash -->
+    <path d="M14 34 C19 20, 26 20, 30 30 C34 40, 41 40, 46 26" stroke="url(#tiv3Red)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    <!-- Sharp T3 Monogram Inside Shield -->
+    <path d="M18 19 H42 V24 H33 V44 H27 V24 H18 Z" fill="#F8FAFC"/>
+  </g>
+
+  <!-- Bold TIV3 Wordmark -->
+  <g transform="translate(76, 15)">
+    <text x="0" y="30" fill="#F8FAFC" font-family="'Barlow Condensed', 'Oswald', Arial, sans-serif" font-weight="800" font-size="38" letter-spacing="4">TIV<tspan fill="#E11D2E">3</tspan></text>
+    <rect x="0" y="37" width="146" height="2" fill="url(#tiv3Red)"/>
+    <text x="0" y="50" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="9.5" letter-spacing="2.2">SEC · BUG HUNT · DFIR</text>
+  </g>
+</svg>
