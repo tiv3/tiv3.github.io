@@ -4,247 +4,248 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TIV3 — Muhamed Ashraf | Cybersecurity, Bug Hunting &amp; DFIR</title>
-  <meta name="description" content="TIV3 — Cybersecurity Engineer, Bug Hunter, and Digital Forensics Investigator. Personal writeups, projects, and Kamogawa Gym fighting spirit." />
+  <meta name="description" content="TIV3 — Cybersecurity Engineer, Bug Hunter, and Digital Forensics Investigator. Field writeups, security tools, and Kamogawa Gym discipline." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=Hepta+Slab:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/manga-theme.css" />
 </head>
 <body>
-  <!-- Local Admin Draft Banner -->
   <div id="draftBanner" class="draft-banner">
-    <span>⚡ Local Admin Draft Active — Previewing unpublished edits.</span>
-    <a href="./admin.html" class="btn btn-sm btn-crimson">Publish in Admin</a>
-    <button id="clearDraftBtn" class="btn btn-sm btn-outline" style="color:#141210;border-color:#141210;">Discard</button>
+    <span>LOCAL DRAFT ACTIVE — Previewing unpublished Admin edits.</span>
+    <a href="./admin.html" class="tool-btn" style="border-color:#0c0b0a;color:#0c0b0a;">Publish in Admin</a>
+    <button id="clearDraftBtn" class="tool-btn" style="border-color:#0c0b0a;color:#0c0b0a;">Discard</button>
   </div>
 
-  <!-- Minimal Editorial Header -->
-  <header class="navbar">
-    <div class="container navbar-inner">
-      <a href="#top" class="brand-logo">
-        <img id="navAvatar" src="./assets/ippo-avatar.jpg" alt="Ippo Makunouchi — TIV3" class="brand-avatar-mini" />
-        <span class="brand-wordmark">
-          <span class="brand-code" id="navBrand">TIV3</span>
-          <span class="brand-sub" id="navFighterName">MUHAMED ASHRAF</span>
-        </span>
+  <!-- Magazine Masthead -->
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-monogram" id="navBrand">TIV3</span>
+        <span class="brand-meta" id="navFighterName">MUHAMED ASHRAF</span>
       </a>
 
-      <nav class="nav-links" id="navLinks">
-        <a href="#writeups" class="nav-link">Writeups</a>
-        <a href="#projects" class="nav-link">Projects</a>
-        <a href="#profile" class="nav-link">Fighter Dossier</a>
-        <a href="#certificates" class="nav-link">Belts</a>
-        <a href="#socials" class="nav-link">Corner</a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="#writeups" class="nav-item">01. Writeups</a>
+        <a href="#dossier" class="nav-item">02. Dossier</a>
+        <a href="#projects" class="nav-item">03. Projects</a>
+        <a href="#belts" class="nav-item">04. Belts</a>
+        <a href="#corner" class="nav-item">05. Corner</a>
       </nav>
 
-      <div class="nav-actions">
-        <button id="themeToggleBtn" class="icon-btn" title="Switch Night / Day Theme" aria-label="Toggle theme">☀</button>
-        <a href="./admin.html" class="btn btn-sm btn-crimson">Admin</a>
-        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">Menu</button>
+      <div class="masthead-tools">
+        <button id="cmdOpenBtn" class="tool-btn" title="Quick Search (Ctrl+K)">⌘K</button>
+        <button id="themeToggleBtn" class="tool-btn" title="Toggle Night / Paper Theme">PAPER</button>
+        <a href="./admin.html" class="tool-btn accent">ADMIN</a>
+        <button id="mobileToggleBtn" class="tool-btn mobile-toggle">MENU</button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- FULL-BLEED CINEMATIC IPPO MAKUNOUCHI HERO -->
-    <section class="hero">
-      <div class="hero-bg-media">
+    <!-- COVER SPREAD — IPPO MAKUNOUCHI RING SPOTLIGHT -->
+    <section class="cover">
+      <div class="cover-backdrop">
         <img id="heroImage" src="./assets/ippo-hero.jpg" alt="Ippo Makunouchi in the Kamogawa Boxing Ring" />
-        <div class="hero-bg-overlay"></div>
-        <div class="hero-halftone"></div>
+        <div class="cover-vignette"></div>
       </div>
 
-      <div class="container hero-inner">
-        <div class="hero-content">
-          <div class="hero-kicker">
-            <span class="dot"></span>
-            <span id="heroRoundBadge">KAMOGAWA CYBER GYM // FEATHERWEIGHT</span>
-          </div>
+      <div class="cover-jp-spine">はじめの一歩 · 鴨川ボクシングジム · 幕之内一歩</div>
 
-          <h1 class="hero-title" id="heroHeadline">Muhamed Ashraf</h1>
-          <div class="hero-subtitle-line" id="heroSubHighlight">はじめの一歩 · TIV3 SECURITY ARCHIVE</div>
-
-          <p class="hero-bio" id="heroBio"></p>
-
-          <div class="hero-roles" id="heroRoles"></div>
-
-          <div class="hero-cta">
-            <a href="#writeups" class="btn btn-primary">Read the writeups →</a>
-            <a href="#projects" class="btn btn-ghost-hero">Explore projects</a>
-            <a href="./admin.html#writeups" class="btn btn-ghost-hero">+ Upload Writeup</a>
-          </div>
-        </div>
-
-        <!-- Bottom "The Rounds" Quick-Navigation Strip -->
-        <div class="rounds-strip-wrap">
-          <div class="rounds-strip-head">
-            <span>The Rounds · Quick Navigation</span>
-            <span id="heroMetaCounts" style="color:#f0bc5e;"></span>
-          </div>
-          <div class="rounds-strip">
-            <a href="#writeups" class="round-tile">
-              <span class="round-tile-num">ROUND 01</span>
-              <span class="round-tile-title">Writeups &amp; Logs</span>
-              <span class="round-tile-desc" id="tileWriteupsDesc">DFIR, Red Team &amp; Bug Bounty</span>
-            </a>
-            <a href="#projects" class="round-tile">
-              <span class="round-tile-num">ROUND 02</span>
-              <span class="round-tile-title">Security Arsenal</span>
-              <span class="round-tile-desc" id="tileProjectsDesc">Tools &amp; open-source code</span>
-            </a>
-            <a href="#profile" class="round-tile">
-              <span class="round-tile-num">ROUND 03</span>
-              <span class="round-tile-title">Tale of the Tape</span>
-              <span class="round-tile-desc">Fighter dossier &amp; skills</span>
-            </a>
-            <a href="#certificates" class="round-tile">
-              <span class="round-tile-num">ROUND 04</span>
-              <span class="round-tile-title">Championship Belts</span>
-              <span class="round-tile-desc" id="tileCertsDesc">Verified tracks &amp; certs</span>
-            </a>
+      <div class="cover-top-bar">
+        <div class="wrap">
+          <div class="cover-issue-line">
+            <span><span class="live-dot"></span><span id="heroRoundBadge">KAMOGAWA GYM // ACTIVE IN THE RING</span></span>
+            <span id="ringClock">CAIRO · 00:00 EET</span>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- WRITEUPS & CASE FILES -->
-    <section id="writeups" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="round-tag">ROUND 01 // FIELD NOTES &amp; FIGHT LOGS</span>
-            <h2 class="section-title">Writeups &amp; Investigations</h2>
-            <p class="section-subtitle">Hands-on walkthroughs across Digital Forensics, Bug Hunting, Red Teaming, Windows Internals, and Threat Intelligence.</p>
+      <div class="cover-body">
+        <div class="wrap">
+          <div class="cover-content">
+            <div class="cover-eyebrow" id="heroSubHighlight">TIV3 · FIELD ARCHIVE &amp; SECURITY DOSSIER</div>
+            <h1 class="cover-name">
+              <span id="heroHeadline">Muhamed Ashraf</span>
+              <em>Featherweight — Offensive &amp; Forensics</em>
+            </h1>
+            <div class="cover-roles-line" id="heroRoles">Cybersecurity Engineer  /  Bug Hunter  /  Digital Forensics Investigator</div>
+            <p class="cover-bio" id="heroBio"></p>
+
+            <div class="cover-actions">
+              <a href="#writeups" class="cta-solid">Read Fight Logs <span>→</span></a>
+              <a href="#projects" class="cta-line">View Projects</a>
+              <a href="./admin.html#writeups" class="cta-line">+ Publish Writeup</a>
+            </div>
           </div>
-          <a href="./admin.html#writeups" class="btn btn-sm btn-outline">+ Add Writeup</a>
         </div>
+      </div>
 
-        <div class="toolbar">
-          <div class="filter-pills" id="writeupFilters"></div>
-          <input type="search" id="writeupSearch" class="search-input" placeholder="Search writeups, tags, rooms..." />
+      <div class="cover-ledger">
+        <div class="wrap" style="padding:0;">
+          <div class="cover-ledger-grid">
+            <a href="#writeups" class="ledger-cell">
+              <div class="ledger-k">01 / Field Writeups</div>
+              <div class="ledger-v" id="statWriteups">05</div>
+              <div class="ledger-sub">DFIR · Red Team · Hardening</div>
+            </a>
+            <a href="#projects" class="ledger-cell">
+              <div class="ledger-k">02 / Security Projects</div>
+              <div class="ledger-v" id="statProjects">03</div>
+              <div class="ledger-sub">Open-source tools &amp; labs</div>
+            </a>
+            <a href="#belts" class="ledger-cell">
+              <div class="ledger-k">03 / Title Belts</div>
+              <div class="ledger-v" id="statCerts">03</div>
+              <div class="ledger-sub">Verified tracks &amp; certs</div>
+            </a>
+            <a href="#dossier" class="ledger-cell">
+              <div class="ledger-k">04 / Fighting Stance</div>
+              <div class="ledger-v">Peek-a-Boo</div>
+              <div class="ledger-sub">Defense → Counter-Attack</div>
+            </a>
+          </div>
         </div>
-
-        <div class="cards-grid" id="writeupsGrid"></div>
       </div>
     </section>
 
-    <!-- PROJECTS ARSENAL -->
-    <section id="projects" class="section">
-      <div class="container">
-        <div class="section-header">
+    <!-- 01. WRITEUPS — EDITORIAL FIGHT LEDGER -->
+    <section id="writeups" class="band">
+      <div class="wrap">
+        <div class="band-head">
           <div>
-            <span class="round-tag">ROUND 02 // HEAVY BAG WORK</span>
-            <h2 class="section-title">Security Projects</h2>
-            <p class="section-subtitle">Custom forensic toolkits, recon utilities, and security platforms built in the TIV3 lab.</p>
+            <span class="band-num">ROUND 01 — TECHNICAL LEDGER</span>
+            <h2 class="band-title">Writeups &amp; Case Files</h2>
+            <p class="band-desc">Detailed technical notes from digital forensics investigations, malware internals, adversary emulation, and server audits.</p>
           </div>
-          <a href="./admin.html#projects" class="btn btn-sm btn-outline">+ Add Project</a>
+          <a href="./admin.html#writeups" class="tool-btn accent">+ Add / Upload .md</a>
         </div>
 
-        <div class="cards-grid" id="projectsGrid"></div>
+        <div class="ledger-controls">
+          <div class="cat-tabs" id="writeupFilters"></div>
+          <input type="search" id="writeupSearch" class="ledger-search" placeholder="Filter by title, room, tag..." />
+        </div>
+
+        <div class="writeup-ledger" id="writeupsLedger"></div>
       </div>
     </section>
 
-    <!-- FIGHTER DOSSIER (IPPO AVATAR + TALE OF THE TAPE + SKILLS) -->
-    <section id="profile" class="section">
-      <div class="container">
-        <div class="section-header">
+    <!-- 02. TALE OF THE TAPE — VINTAGE NEWSPRINT PAPER SPREAD -->
+    <section id="dossier" class="band band-paper">
+      <div class="wrap">
+        <div class="band-head">
           <div>
-            <span class="round-tag">ROUND 03 // KAMOGAWA GYM DOSSIER</span>
-            <h2 class="section-title">Tale of the Tape</h2>
-            <p class="section-subtitle">Quiet discipline, relentless roadwork, and sharp counter-punches — breaking down complex targets and reconstructing digital evidence.</p>
+            <span class="band-num">ROUND 02 — OFFICIAL FIGHT PROGRAM</span>
+            <h2 class="band-title">Tale of the Tape</h2>
+            <p class="band-desc">No shortcuts, no hype — just daily roadwork, methodical recon, and tracing evidence down to the last artifact.</p>
           </div>
+          <span style="font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.14em;color:var(--paper-muted);">NO. 01 // TIV3</span>
         </div>
 
-        <div class="dossier-grid">
-          <aside class="fighter-card">
-            <div class="fighter-avatar-wrap">
-              <img id="fighterAvatar" src="./assets/ippo-avatar.jpg" alt="Ippo Makunouchi wrapping hands" />
-              <div class="fighter-avatar-caption">
-                <span>TIV3 // FEATHERWEIGHT</span>
+        <div class="tape-spread">
+          <div>
+            <div class="portrait-frame">
+              <img id="fighterAvatar" src="./assets/ippo-avatar.jpg" alt="Ippo Makunouchi wrapping hands before a match" />
+              <div class="portrait-caption">
+                <span>IPPO // FIGHTING SPIRIT</span>
                 <span>一歩</span>
               </div>
             </div>
-            <div class="fighter-quote-box" id="heroQuote"></div>
-          </aside>
+            <blockquote class="portrait-quote" id="heroQuote"></blockquote>
+          </div>
 
-          <div class="dossier-right">
-            <div class="editorial-card">
-              <div class="card-kicker">
-                <span>Fighter Profile</span>
-                <span>Kamogawa Gym</span>
-              </div>
-              <div class="tape-grid-2" id="tapeGrid"></div>
-            </div>
+          <div>
+            <div class="tape-specs" id="tapeSpecs"></div>
 
-            <div class="editorial-card">
-              <div class="card-kicker">
-                <span>Core Disciplines</span>
-                <span>Ring Readiness</span>
-              </div>
-              <div class="skills-grid-2" id="skillsContainer"></div>
+            <div class="disciplines-block">
+              <div class="disciplines-label">Core Disciplines &amp; Combat Focus</div>
+              <div class="disciplines-list" id="disciplinesList"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CERTIFICATES (CHAMPIONSHIP BELTS) -->
-    <section id="certificates" class="section">
-      <div class="container">
-        <div class="section-header">
+    <!-- 03. PROJECTS — ARCHITECTURAL CASE FILES -->
+    <section id="projects" class="band">
+      <div class="wrap">
+        <div class="band-head">
           <div>
-            <span class="round-tag">ROUND 04 // TITLE DEFENSES</span>
-            <h2 class="section-title">Championship Belts &amp; Certs</h2>
-            <p class="section-subtitle">Completed security paths, certifications, and milestones earned inside the ring.</p>
+            <span class="band-num">ROUND 03 — LAB ARSENAL</span>
+            <h2 class="band-title">Selected Projects</h2>
+            <p class="band-desc">Custom forensic utilities, reconnaissance frameworks, and security platforms engineered in the TIV3 lab.</p>
           </div>
-          <a href="./admin.html#certificates" class="btn btn-sm btn-outline">+ Add Cert</a>
+          <a href="./admin.html#projects" class="tool-btn">+ Add Project</a>
         </div>
 
-        <div class="certs-grid" id="certsGrid"></div>
+        <div class="projects-grid" id="projectsGrid"></div>
       </div>
     </section>
 
-    <!-- SOCIALS & CONTACT -->
-    <section id="socials" class="section" style="border-bottom:none;">
-      <div class="container">
-        <div class="section-header">
+    <!-- 04. CHAMPIONSHIP BELTS (CERTIFICATES) -->
+    <section id="belts" class="band">
+      <div class="wrap">
+        <div class="band-head">
           <div>
-            <span class="round-tag">ROUND 05 // STEP INTO THE CORNER</span>
-            <h2 class="section-title">Socials &amp; Direct Signal</h2>
-            <p class="section-subtitle">Reach out for bug bounty collaboration, digital forensics work, or security engineering opportunities.</p>
+            <span class="band-num">ROUND 04 — TITLE RECORD</span>
+            <h2 class="band-title">Championship Belts &amp; Certs</h2>
           </div>
-          <a href="./admin.html#socials" class="btn btn-sm btn-outline">Edit Socials</a>
+          <a href="./admin.html#certificates" class="tool-btn">+ Add Cert</a>
         </div>
 
-        <div class="socials-grid" id="socialsGrid"></div>
+        <div class="certs-list" id="certsList"></div>
+      </div>
+    </section>
+
+    <!-- 05. CORNER LINKS (SOCIALS) -->
+    <section id="corner" class="band" style="border-bottom:none;">
+      <div class="wrap">
+        <div class="band-head">
+          <div>
+            <span class="band-num">ROUND 05 — STEP INTO THE CORNER</span>
+            <h2 class="band-title">Direct Signal &amp; Links</h2>
+          </div>
+          <a href="./admin.html#socials" class="tool-btn">Edit Links</a>
+        </div>
+
+        <div class="socials-strip" id="socialsStrip"></div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
+  <footer class="colophon">
+    <div class="wrap colophon-inner">
       <span id="footerText">TIV3 // MUHAMED ASHRAF — BUILT WITH FIGHTING SPIRIT</span>
       <span>
-        <a href="./admin.html" style="color:var(--gold);text-decoration:underline;text-underline-offset:4px;">Corner Admin</a>
-        &nbsp;·&nbsp;
-        <a href="#top">Back to top ↑</a>
+        <a href="./admin.html" style="color:var(--gold);">CORNER ADMIN</a>
+        &nbsp;/&nbsp;
+        <a href="#top">TOP ↑</a>
       </span>
     </div>
   </footer>
 
-  <!-- WRITEUP READER MODAL -->
+  <!-- EDITORIAL WRITEUP READER SHEET -->
   <div id="writeupModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel">
-      <div class="modal-head">
+    <div class="reader-sheet">
+      <div id="readerProgress" class="reader-progress"></div>
+      <div class="reader-head">
         <div>
-          <div id="modalBadges" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;"></div>
-          <h3 id="modalTitle" style="font-family:var(--font-serif);font-size:1.3rem;line-height:1.3;"></h3>
+          <div id="modalMeta" class="reader-meta"></div>
+          <h3 id="modalTitle" class="reader-title"></h3>
         </div>
-        <button id="closeModalBtn" class="btn btn-sm btn-outline">Close ✕</button>
+        <button id="closeModalBtn" class="tool-btn">ESC ✕</button>
       </div>
-      <div class="modal-body">
+      <div id="readerBody" class="reader-body">
         <div id="modalContent" class="md-content"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE (CTRL+K) -->
+  <div id="cmdModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="cmd-panel">
+      <input id="cmdInput" class="cmd-input" type="text" placeholder="Jump to writeup, project, section, or admin..." autocomplete="off" />
+      <div id="cmdResults" class="cmd-results"></div>
     </div>
   </div>
 
