@@ -1,11 +1,11 @@
 {
   "site": {
     "brandName": "TIV3",
-    "jpTag": "はじめの一歩 // KAMOGAWA CYBER GYM",
+    "jpTag": "はじめの一歩 · WIND GOD FEATHERWEIGHT",
     "fighterName": "Muhamed Ashraf",
     "heroHeadline": "MUHAMED ASHRAF",
     "heroSubHighlight": "FIGHTING SPIRIT IN CYBERSECURITY",
-    "roundBadge": "ROUND 01 // ACTIVE IN THE RING",
+    "roundBadge": "KORAKUEN HALL // MAIN EVENT",
     "roles": [
       "Cybersecurity Engineer",
       "Bug Hunter",
@@ -13,8 +13,8 @@
     ],
     "bio": "Cybersecurity Engineer, Bug Bounty Hunter, and Digital Forensics Investigator. Just like Ippo stepping into the ring with relentless discipline, I hunt vulnerabilities, dissect malware internals, and trace digital evidence down to the last byte.",
     "quote": "\"What does it mean to be strong?\" — Discipline in every recon, precision in every investigation, zero quit in the ring.",
-    "heroImage": "./assets/ippo-hero.jpg",
-    "avatarImage": "./assets/ippo-avatar.jpg",
+    "heroImage": "",
+    "avatarImage": "",
     "footerText": "TIV3 // MUHAMED ASHRAF — BUILT WITH FIGHTING SPIRIT",
     "stats": [
       {
@@ -33,7 +33,8 @@
         "label": "Status",
         "value": "K.O. READY"
       }
-    ]
+    ],
+    "contactEmail": "contact@tiv3.sec"
   },
   "fighterProfile": {
     "weightClass": "Featherweight // Offensive & DFIR",
@@ -288,6 +289,102 @@
       "handle": "contact@tiv3.sec",
       "url": "mailto:contact@tiv3.sec",
       "icon": "@"
+    }
+  ],
+  "hallOfFame": [
+    {
+      "id": "hof-1",
+      "program": "Private FinTech Bug Bounty Program",
+      "vulnerability": "Broken Access Control (IDOR) Leading to Account Data Exposure",
+      "severity": "High",
+      "platform": "HackerOne / Private",
+      "date": "2026-11",
+      "status": "Resolved & Acknowledged",
+      "link": ""
+    },
+    {
+      "id": "hof-2",
+      "program": "Enterprise SaaS Web Application",
+      "vulnerability": "Stored XSS & Session Token Leakage via Export Pipeline",
+      "severity": "Medium",
+      "platform": "Bugcrowd",
+      "date": "2026-09",
+      "status": "Triaged & Patched",
+      "link": ""
+    },
+    {
+      "id": "hof-3",
+      "program": "Cloud API & Identity Gateway",
+      "vulnerability": "Rate-Limit Bypass & Authentication Enumeration",
+      "severity": "Medium",
+      "platform": "VDP / Hall of Fame",
+      "date": "2026-07",
+      "status": "Hall of Fame Listed",
+      "link": ""
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-1",
+      "period": "2025 — PRESENT",
+      "role": "Independent Bug Bounty Hunter & Security Researcher",
+      "org": "TIV3 Security Labs",
+      "summary": "Hunting high-impact web, API, and business-logic vulnerabilities across private and public programs while building custom recon automation."
+    },
+    {
+      "id": "exp-2",
+      "period": "2024 — PRESENT",
+      "role": "Digital Forensics & Incident Response Investigator",
+      "org": "DFIR Casework & Labs",
+      "summary": "Conducting disk, memory, metadata, and OSINT investigations; maintaining chain-of-custody documentation and threat-actor attribution."
+    },
+    {
+      "id": "exp-3",
+      "period": "2023 — PRESENT",
+      "role": "Cybersecurity Engineer & Technical Writer",
+      "org": "TryHackMe / Medium / Community",
+      "summary": "Publishing structured technical walkthroughs on Windows API internals, MITRE ATT&CK adversary emulation, server hardening, and DFIR."
+    }
+  ],
+  "toolbox": [
+    {
+      "category": "Bug Hunting & Web Exploitation",
+      "items": [
+        "Burp Suite Pro",
+        "Caido",
+        "Nuclei",
+        "ffuf",
+        "Subfinder",
+        "HTTPX",
+        "SQLMap",
+        "Postman"
+      ]
+    },
+    {
+      "category": "Digital Forensics (DFIR)",
+      "items": [
+        "Autopsy",
+        "Volatility 3",
+        "Wireshark",
+        "ExifTool",
+        "KAPE",
+        "Zimmerman Tools",
+        "FTK Imager",
+        "YARA"
+      ]
+    },
+    {
+      "category": "Red Team, OSINT & Automation",
+      "items": [
+        "MITRE ATT&CK",
+        "Python",
+        "PowerShell",
+        "Bash",
+        "Nmap",
+        "Shodan",
+        "Maltego",
+        "Git / Linux"
+      ]
     }
   ]
 }
