@@ -4,7 +4,19 @@ let siteData = null;
 let activeCategory = 'All';
 let searchQuery = '';
 
+function initTheme() {
+  const saved = localStorage.getItem('tiv3_theme') || 'night';
+  document.documentElement.setAttribute('data-theme', saved);
+  updateThemeIcon(saved);
+}
+
+function updateThemeIcon(theme) {
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) btn.textContent = theme === 'night' ? '☀' : '☾';
+}
+
 async function init() {
+  initTheme();
   try {
     const loaded = await TIV3Store.loadSiteData();
     siteData = loaded.data;
@@ -26,70 +38,73 @@ async function init() {
 function renderAll() {
   const s = siteData.site || {};
   const fp = siteData.fighterProfile || {};
+  const writeups = siteData.writeups || [];
+  const projects = siteData.projects || [];
+  const certs = siteData.certificates || [];
 
-  // Title & Nav
   document.title = `${s.brandName || 'TIV3'} — ${s.fighterName || 'Muhamed Ashraf'}`;
   setText('navBrand', s.brandName || 'TIV3');
-  setText('navJpTag', s.jpTag || 'はじめの一歩 // CYBER RING');
   setText('navFighterName', (s.fighterName || 'Muhamed Ashraf').toUpperCase());
 
-  // Hero
-  setText('heroRoundBadge', s.roundBadge || 'ROUND 01 // ACTIVE IN THE RING');
-  setText('heroHeadline', s.heroHeadline || s.fighterName || 'MUHAMED ASHRAF');
-  setText('heroSubHighlight', s.heroSubHighlight || 'FIGHTING SPIRIT IN CYBERSECURITY');
+  setText('heroRoundBadge', s.roundBadge || 'KAMOGAWA CYBER GYM // FEATHERWEIGHT');
+  setText('heroHeadline', s.fighterName || s.heroHeadline || 'Muhamed Ashraf');
+  setText('heroSubHighlight', s.jpTag || 'はじめの一歩 · TIV3 SECURITY ARCHIVE');
   setText('heroBio', s.bio || '');
   setText('heroQuote', s.quote || '');
   setText('footerText', s.footerText || 'TIV3 // MUHAMED ASHRAF');
 
-  const heroImg = document.getElementById('heroImage');
-  if (s.heroImage) heroImg.src = s.heroImage;
+  setText(
+    'heroMetaCounts',
+    `${writeups.length} Writeups · ${projects.length} Projects · ${certs.length} Belts`
+  );
+  setText('tileWriteupsDesc', `${writeups.length} technical walkthroughs`);
+  setText('tileProjectsDesc', `${projects.length} security tools & repos`);
+  setText('tileCertsDesc', `${certs.length} verified tracks & certs`);
 
-  // Roles
-  const rolesEl = document.getElementById('heroRoles');
-  rolesEl.innerHTML = (s.roles || [])
+  if (s.heroImage) {
+    const heroImg = document.getElementById('heroImage');
+    if (heroImg) heroImg.src = s.heroImage;
+  }
+  if (s.avatarImage) {
+    const av1 = document.getElementById('fighterAvatar');
+    const av2 = document.getElementById('navAvatar');
+    if (av1) av1.src = s.avatarImage;
+    if (av2) av2.src = s.avatarImage;
+  }
+
+  document.getElementById('heroRoles').innerHTML = (s.roles || [])
     .map((r) => `<span class="role-pill">${escapeHtml(r)}</span>`)
     .join('');
 
-  // Dynamic stats (auto-reflect actual counts if user didn't customize, or use site stats)
-  const stats = s.stats && s.stats.length ? s.stats : [
-    { label: 'Writeups', value: String((siteData.writeups || []).length).padStart(2, '0') },
-    { label: 'Projects', value: String((siteData.projects || []).length).padStart(2, '0') },
-    { label: 'Belts', value: String((siteData.certificates || []).length).padStart(2, '0') },
-    { label: 'Status', value: 'K.O. READY' }
-  ];
-  document.getElementById('heroStats').innerHTML = stats
-    .map(
-      (st) => `
-      <div class="record-box">
-        <div class="record-num">${escapeHtml(st.value)}</div>
-        <div class="record-label">${escapeHtml(st.label)}</div>
-      </div>`
-    )
-    .join('');
-
-  // Tale of the Tape
+  // Tale of the Tape Grid
   const tapeRows = [
     ['Fighter', s.fighterName || 'Muhamed Ashraf'],
     ['Alias / Brand', s.brandName || 'TIV3'],
-    ['Weight Class', fp.weightClass || 'Featherweight // Cyber Ops'],
-    ['Boxing Stance', fp.stance || 'Peek-a-Boo'],
+    ['Division', fp.weightClass || 'Featherweight // Offensive & DFIR'],
+    ['Stance', fp.stance || 'Peek-a-Boo'],
     ['Home Gym', fp.gym || 'TIV3 Security Labs'],
     ['Signature Move', fp.signatureMove || 'Dempsey Roll Recon'],
     ['Base', fp.location || 'Egypt'],
     ['Status', fp.availability || 'Active']
   ];
-  document.getElementById('tapeTable').innerHTML = tapeRows
-    .map(([k, v]) => `<tr><th>${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`)
+  document.getElementById('tapeGrid').innerHTML = tapeRows
+    .map(
+      ([k, v]) => `
+      <div class="tape-item">
+        <div class="tape-label">${escapeHtml(k)}</div>
+        <div class="tape-value">${escapeHtml(v)}</div>
+      </div>`
+    )
     .join('');
 
   // Skills
   document.getElementById('skillsContainer').innerHTML = (fp.skills || [])
     .map(
       (sk) => `
-      <div class="skill-item">
+      <div>
         <div class="skill-top">
           <span>${escapeHtml(sk.name)}</span>
-          <span style="color:var(--belt-gold);">${Number(sk.level) || 0}%</span>
+          <span class="skill-pct">${Number(sk.level) || 0}%</span>
         </div>
         <div class="skill-bar-bg">
           <div class="skill-bar-fill" style="width:${Math.min(100, Math.max(0, Number(sk.level) || 0))}%;"></div>
@@ -138,7 +153,7 @@ function renderWriteups() {
   });
 
   if (!list.length) {
-    grid.innerHTML = `<div class="empty-state">No writeups match your filter. Add a new writeup from the Admin Panel!</div>`;
+    grid.innerHTML = `<div class="empty-state">No writeups match your filter. Add a new writeup from the Admin Panel.</div>`;
     return;
   }
 
@@ -149,7 +164,7 @@ function renderWriteups() {
         <div>
           <div class="card-meta-row">
             <span class="badge badge-crimson">${escapeHtml(w.category || 'Writeup')}</span>
-            <span style="color:var(--text-dim);">${escapeHtml(w.date || '')}</span>
+            <span>${escapeHtml(w.date || '')}</span>
           </div>
           <h3 class="card-title">${escapeHtml(w.title)}</h3>
           <p class="card-excerpt">${escapeHtml(w.excerpt || '')}</p>
@@ -159,8 +174,8 @@ function renderWriteups() {
             ${(w.tags || []).slice(0, 4).map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}
           </div>
           <div class="card-footer">
-            <span>${escapeHtml(w.platform || 'Lab')} • ${escapeHtml(w.difficulty || 'Medium')}</span>
-            <span class="read-cta">READ LOG →</span>
+            <span>${escapeHtml(w.platform || 'Lab')} · ${escapeHtml(w.difficulty || 'Medium')}</span>
+            <span class="read-cta">Read →</span>
           </div>
         </div>
       </article>`
@@ -183,7 +198,7 @@ function renderProjects() {
   grid.innerHTML = projects
     .map((p) => {
       const bannerStyle = p.image
-        ? `style="background-image:linear-gradient(180deg, rgba(10,11,14,0.35), rgba(10,11,14,0.92)), url('${escapeHtml(p.image)}');"`
+        ? `style="background-image:linear-gradient(180deg, rgba(17,16,15,0.35), rgba(17,16,15,0.92)), url('${escapeHtml(p.image)}');"`
         : '';
       return `
       <article class="project-card">
@@ -192,18 +207,16 @@ function renderProjects() {
             <span class="badge badge-gold">${escapeHtml(p.category || 'Security')}</span>
             <span class="badge badge-green">${escapeHtml(p.status || 'Active')}</span>
           </div>
-          <h3 style="font-family:var(--font-display);font-size:1.75rem;letter-spacing:1.5px;text-shadow:3px 3px 0 #000;">
-            ${escapeHtml(p.title)}
-          </h3>
+          <h3 class="project-banner-title">${escapeHtml(p.title)}</h3>
         </div>
         <div class="project-body">
-          <p style="color:var(--paper-muted);font-size:0.93rem;">${escapeHtml(p.description || '')}</p>
+          <p style="color:var(--text-secondary);font-size:0.91rem;line-height:1.6;">${escapeHtml(p.description || '')}</p>
           <div class="tags-row">
             ${(p.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
           </div>
           <div class="project-links">
-            ${p.githubUrl ? `<a href="${escapeHtml(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cream">GitHub Repo ↗</a>` : ''}
-            ${p.liveUrl ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">Live Demo ↗</a>` : ''}
+            ${p.githubUrl ? `<a href="${escapeHtml(p.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">GitHub ↗</a>` : ''}
+            ${p.liveUrl ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-crimson">Live ↗</a>` : ''}
           </div>
         </div>
       </article>`;
@@ -215,7 +228,7 @@ function renderCertificates() {
   const grid = document.getElementById('certsGrid');
   const certs = siteData.certificates || [];
   if (!certs.length) {
-    grid.innerHTML = `<div class="empty-state">No certificates added yet. Add your belts from the Admin Panel.</div>`;
+    grid.innerHTML = `<div class="empty-state">No certificates added yet.</div>`;
     return;
   }
 
@@ -223,12 +236,12 @@ function renderCertificates() {
     .map(
       (c) => `
       <article class="cert-card">
-        <div class="cert-rank">🏆 ${escapeHtml(c.rank || 'CERTIFIED')}</div>
+        <div class="cert-rank">${escapeHtml(c.rank || 'CERTIFIED')}</div>
         <h3 class="cert-title">${escapeHtml(c.title)}</h3>
         <div class="cert-issuer">${escapeHtml(c.issuer || '')}</div>
         <div class="cert-meta">
-          <span>${escapeHtml(c.date || '')} ${c.credentialId ? `• ID: ${escapeHtml(c.credentialId)}` : ''}</span>
-          ${c.verifyUrl ? `<a href="${escapeHtml(c.verifyUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--belt-gold);font-weight:800;">VERIFY ↗</a>` : ''}
+          <span>${escapeHtml(c.date || '')}${c.credentialId ? ` · ${escapeHtml(c.credentialId)}` : ''}</span>
+          ${c.verifyUrl ? `<a href="${escapeHtml(c.verifyUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:700;">Verify ↗</a>` : ''}
         </div>
       </article>`
     )
@@ -265,8 +278,8 @@ function openWriteupModal(id) {
   document.getElementById('modalBadges').innerHTML = `
     <span class="badge badge-crimson">${escapeHtml(w.category || 'Writeup')}</span>
     <span class="badge badge-gold">${escapeHtml(w.platform || 'Lab')}</span>
-    <span class="badge badge-cream">${escapeHtml(w.difficulty || 'Medium')}</span>
-    <span class="badge badge-blue">${escapeHtml(w.date || '')}</span>
+    <span class="badge badge-neutral">${escapeHtml(w.difficulty || 'Medium')}</span>
+    <span class="badge badge-neutral">${escapeHtml(w.date || '')}</span>
   `;
   document.getElementById('modalContent').innerHTML = renderMarkdown(w.content || w.excerpt || '');
   document.getElementById('writeupModal').classList.add('open');
@@ -293,6 +306,14 @@ function checkDeepLinkWriteup() {
 }
 
 function bindEvents() {
+  document.getElementById('themeToggleBtn').addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'night';
+    const next = current === 'night' ? 'day' : 'night';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('tiv3_theme', next);
+    updateThemeIcon(next);
+  });
+
   document.getElementById('writeupSearch').addEventListener('input', (e) => {
     searchQuery = e.target.value;
     renderWriteups();
